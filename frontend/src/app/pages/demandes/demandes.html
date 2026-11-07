@@ -1,0 +1,60 @@
+<div class="conteneur">
+    <h1>Demandes de réservation
+      @if (prestataire) { de {{ prestataire.prenom }} {{ prestataire.nom }} }
+    </h1>
+    <p class="sous-titre">Confirmez ou annulez les demandes reçues. Le visiteur sera informé par email.</p>
+  
+    @if (erreur) {
+      <p class="erreur">{{ erreur }}</p>
+    }
+  
+    @if (chargement) {
+      <p class="sous-titre">Chargement…</p>
+    } @else {
+      <div class="liste">
+        @for (r of demandes; track r.id) {
+          <article class="carte demande" [style.--i]="$index">
+  
+            <!-- Infos du visiteur et de la prestation -->
+            <div class="infos">
+              <h2>{{ r.visiteur.prenom }} {{ r.visiteur.nom }}</h2>
+              <p class="contact">
+                <span><i class="bi bi-telephone"></i>{{ r.visiteur.telephone }}</span>
+                <span><i class="bi bi-envelope"></i>{{ r.visiteur.email }}</span>
+              </p>
+              <p><i class="bi bi-calendar3"></i>{{ r.dateDebut | date:'EEEE d MMMM y' }}</p>
+              <p><i class="bi bi-clock"></i>{{ r.dateDebut | date:'HH:mm' }} – {{ r.dateFin | date:'HH:mm' }}</p>
+              <p><i class="bi bi-geo-alt"></i>{{ r.adresse }}</p>
+              @if (r.instructions) {
+                <p class="instructions">Instructions : {{ r.instructions }}</p>
+              }
+            </div>
+  
+            <!-- Statut, montant et actions -->
+            <div class="cote">
+              @switch (r.statut) {
+                @case ('EN_ATTENTE') { <span class="tag tag-attente">En attente</span> }
+                @case ('CONFIRMEE')  { <span class="tag tag-confirme">Confirmée</span> }
+                @case ('ANNULEE')    { <span class="tag tag-annule">Annulée</span> }
+              }
+  
+              <p class="montant">Montant : {{ r.montant }} DT</p>
+  
+              @if (r.statut === 'EN_ATTENTE') {
+                <div class="actions">
+                  <button class="btn btn-plein" (click)="confirmer(r)"><i class="bi bi-check-lg"></i>Confirmer</button>
+                  <button class="btn btn-rouge" (click)="annuler(r)"><i class="bi bi-x-lg"></i>Annuler</button>
+                </div>
+              }
+            </div>
+  
+          </article>
+        } @empty {
+          <div class="carte vide">
+            <i class="bi bi-inbox"></i>
+            <p>Aucune demande pour le moment.</p>
+          </div>
+        }
+      </div>
+    }
+  </div>

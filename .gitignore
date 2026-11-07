@@ -1,0 +1,5 @@
+.env
+application-local.properties
+.idea/
+.vscode/
+Thumbs.db

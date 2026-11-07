@@ -1,0 +1,39 @@
+.liste { display: flex; flex-direction: column; gap: 20px; }
+
+/* Une demande : infos à gauche, statut et actions à droite */
+.demande {
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  animation: apparaitre .4s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.infos { display: flex; flex-direction: column; gap: 8px; }
+.infos h2 { font-size: 20px; font-weight: 600; }
+.contact { display: flex; gap: 24px; color: var(--gris); }
+.instructions { color: var(--gris); font-style: italic; }
+
+.cote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 260px;
+}
+.cote .montant { font-size: 18px; }
+
+.actions { display: flex; gap: 12px; }
+.actions .btn { display: inline-flex; align-items: center; }
+
+/* Aucune demande */
+.vide { padding: 48px; text-align: center; color: var(--gris); }
+.vide .bi { font-size: 48px; margin: 0 0 12px; display: block; }
+
+/* Petit écran : tout en colonne */
+@media (max-width: 800px) {
+  .demande { flex-direction: column; }
+  .cote { align-items: flex-start; min-width: 0; }
+}

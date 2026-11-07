@@ -1,0 +1,3 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+footer { margin-top: auto; height: 60px; background: var(--pied); color: var(--gris);
+         display: flex; align-items: center; justify-content: center; }

@@ -1,0 +1,126 @@
+<div class="conteneur">
+  <h1>Messagerie</h1>
+
+  @if (!modePrestataire && !monId) {
+
+  <!-- Visiteur pas encore identifié : il se présente -->
+  <form class="carte identification" (ngSubmit)="identifier()">
+    <i class="bi bi-chat-heart"></i>
+    <h2>Présentez-vous</h2>
+    <p class="sous-titre">
+      Pour écrire à {{ prestataireContacte?.prenom }} {{ prestataireContacte?.nom }}, indiquez vos
+      coordonnées. Pas besoin de créer de compte.
+    </p>
+
+    <div class="deux-colonnes">
+      <div>
+        <label for="prenom">Prénom</label>
+        <input id="prenom" name="prenom" [(ngModel)]="visiteur.prenom" />
+      </div>
+      <div>
+        <label for="nom">Nom</label>
+        <input id="nom" name="nom" [(ngModel)]="visiteur.nom" />
+      </div>
+    </div>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" [(ngModel)]="visiteur.email" />
+
+    <label for="tel">Téléphone</label>
+    <input id="tel" name="telephone" type="tel" [(ngModel)]="visiteur.telephone" />
+
+    @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
+    }
+
+    <button type="submit" class="btn btn-plein">Continuer</button>
+  </form>
+
+  } @else {
+
+  <div class="carte messagerie">
+    <!-- Colonne de gauche : conversations -->
+    <aside class="liste">
+      <h2>Conversations</h2>
+
+      @for (c of conversations; track c.id) { @let dernier = c.messages[c.messages.length - 1];
+      <button
+        type="button"
+        class="conv"
+        [class.active]="c.id === selection?.id"
+        (click)="selection = c"
+      >
+        <i class="bi bi-person-circle avatar"></i>
+        <span class="conv-texte">
+          <span class="conv-haut">
+            <strong>{{ interlocuteur(c).prenom }} {{ interlocuteur(c).nom }}</strong>
+            @if (dernier) {
+            <small>{{ dernier.dateEnvoi | date : 'HH:mm' }}</small>
+            }
+          </span>
+          <span class="apercu">{{ dernier?.contenu }}</span>
+        </span>
+      </button>
+      } @empty {
+      <p class="vide">Aucune conversation.</p>
+      }
+    </aside>
+
+    <!-- Colonne de droite : discussion -->
+    <section class="discussion">
+      @if (selection || prestataireContacte) {
+
+      <!-- En-tête : la personne en face -->
+      <header class="entete-conv">
+        <i class="bi bi-person-circle avatar"></i>
+        @if (selection) {
+        <strong>{{ interlocuteur(selection).prenom }} {{ interlocuteur(selection).nom }}</strong>
+        } @else {
+        <strong>{{ prestataireContacte?.prenom }} {{ prestataireContacte?.nom }}</strong>
+        }
+        <button
+          type="button"
+          class="actualiser"
+          title="Actualiser"
+          (click)="chargerConversations()"
+        >
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </header>
+
+      <!-- Messages (le fil reste collé en bas) -->
+      <div class="fil">
+        <div>
+          @for (m of selection?.messages; track m.id) {
+          <div class="bulle" [class.moi]="m.expediteur.id === monId">
+            <p>{{ m.contenu }}</p>
+            <small>{{ m.dateEnvoi | date : 'HH:mm' }}</small>
+          </div>
+          } @empty {
+          <p class="vide">Écrivez votre premier message.</p>
+          }
+        </div>
+      </div>
+
+      @if (erreur) {
+      <p class="erreur zone-erreur">{{ erreur }}</p>
+      }
+
+      <!-- Zone de saisie -->
+      <form class="saisie" (ngSubmit)="envoyer()">
+        <input
+          name="message"
+          [(ngModel)]="nouveauMessage"
+          placeholder="Écrire un message…"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-plein"><i class="bi bi-send"></i>Envoyer</button>
+      </form>
+
+      } @else {
+      <p class="vide centre">Sélectionnez une conversation.</p>
+      }
+    </section>
+  </div>
+  }
+</div>

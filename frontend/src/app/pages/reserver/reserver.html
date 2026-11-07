@@ -1,0 +1,126 @@
+<div class="conteneur">
+  <a routerLink="/prestataires" class="lien retour"
+    ><i class="bi bi-arrow-left"></i>Retour aux prestataires</a
+  >
+  <h1>Réserver un prestataire</h1>
+
+  @if (erreurChargement) {
+  <p class="erreur">Prestataire introuvable.</p>
+  } @else if (!prestataire) {
+  <p class="sous-titre">Chargement…</p>
+  } @else if (reservationCreee) {
+
+  <!-- Confirmation après l'envoi -->
+  <div class="carte confirmation">
+    <i class="bi bi-check-circle-fill"></i>
+    <h2>Demande envoyée !</h2>
+    <p>
+      Votre demande a été envoyée à <strong>{{ prestataire.prenom }} {{ prestataire.nom }}</strong
+      >.
+    </p>
+    <p>
+      Montant : <span class="montant">{{ reservationCreee.montant }} DT</span>
+    </p>
+    <p class="sous-titre">Vous serez informé(e) par email dès qu'elle sera confirmée ou annulée.</p>
+    <a routerLink="/prestataires" class="btn btn-plein">Retour aux prestataires</a>
+  </div>
+
+  } @else {
+  <div class="mise-en-page">
+    <!-- Formulaire -->
+    <form class="carte formulaire" (ngSubmit)="envoyer()">
+      <h2>Vos coordonnées</h2>
+
+      <div class="deux-colonnes">
+        <div>
+          <label for="prenom">Prénom</label>
+          <input id="prenom" name="prenom" [(ngModel)]="prenom" />
+        </div>
+        <div>
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" [(ngModel)]="nom" />
+        </div>
+      </div>
+
+      <label for="tel">Téléphone</label>
+      <input id="tel" name="telephone" type="tel" [(ngModel)]="telephone" placeholder="+216 …" />
+
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        placeholder="exemple@email.com"
+      />
+
+      <h2 class="section">La prestation</h2>
+
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" [min]="aujourdhui" [(ngModel)]="date" />
+
+      <div class="deux-colonnes">
+        <div>
+          <label for="debut">Heure de début</label>
+          <input
+            id="debut"
+            name="heureDebut"
+            type="time"
+            [(ngModel)]="heureDebut"
+            (ngModelChange)="calculer()"
+          />
+        </div>
+        <div>
+          <label for="fin">Heure de fin</label>
+          <input
+            id="fin"
+            name="heureFin"
+            type="time"
+            [(ngModel)]="heureFin"
+            (ngModelChange)="calculer()"
+          />
+        </div>
+      </div>
+
+      <label for="adresse">Adresse</label>
+      <input id="adresse" name="adresse" [(ngModel)]="adresse" placeholder="Rue, ville" />
+
+      <label for="instr">Instructions (facultatif)</label>
+      <textarea id="instr" name="instructions" rows="4" [(ngModel)]="instructions"></textarea>
+
+      @if (erreur) {
+      <p class="erreur">{{ erreur }}</p>
+      }
+
+      <button type="submit" class="btn btn-plein envoyer" [disabled]="envoiEnCours">
+        {{ envoiEnCours ? 'Envoi…' : 'Envoyer la demande' }}
+      </button>
+      <p class="aide">
+        Votre demande sera envoyée au prestataire, qui pourra la confirmer ou l'annuler. Vous serez
+        informé(e) par email.
+      </p>
+    </form>
+
+    <!-- Récapitulatif -->
+    <aside class="carte recap">
+      <h2>Récapitulatif</h2>
+      <p class="nom">{{ prestataire.prenom }} {{ prestataire.nom }}</p>
+
+      @if (prestataire.type === 'BABYSITTING') {
+      <span class="tag tag-baby"><i class="bi bi-person-arms-up"></i>Babysitting</span>
+      } @else {
+      <span class="tag tag-pet"><i class="bi bi-house-heart"></i>Pet-sitting</span>
+      }
+
+      <p class="ville"><i class="bi bi-geo-alt"></i>{{ prestataire.ville }}</p>
+
+      <hr />
+      <p>Tarif : {{ prestataire.tarifHoraire }} DT / heure</p>
+      <p>Durée : {{ duree > 0 ? duree + ' h' : '—' }}</p>
+
+      <hr />
+      <p class="montant total">Montant : {{ montant }} DT</p>
+    </aside>
+  </div>
+  }
+</div>
