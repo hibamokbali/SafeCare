@@ -1,0 +1,58 @@
+<div class="conteneur">
+  <div class="entete-page">
+    <div>
+      <h1>Comptes des prestataires</h1>
+      <p class="sous-titre">Consultez les comptes et validez ceux qui sont en attente.</p>
+    </div>
+  </div>
+
+  <div class="onglets">
+    <button type="button" class="onglet" [class.actif]="filtre === 'TOUS'" (click)="filtre = 'TOUS'">Tous ({{ nombre('TOUS') }})</button>
+    <button type="button" class="onglet" [class.actif]="filtre === 'EN_ATTENTE'" (click)="filtre = 'EN_ATTENTE'">En attente ({{ nombre('EN_ATTENTE') }})</button>
+    <button type="button" class="onglet" [class.actif]="filtre === 'APPROUVE'" (click)="filtre = 'APPROUVE'">Approuvés ({{ nombre('APPROUVE') }})</button>
+    <button type="button" class="onglet" [class.actif]="filtre === 'REFUSE'" (click)="filtre = 'REFUSE'">Refusés ({{ nombre('REFUSE') }})</button>
+  </div>
+
+  @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
+  }
+
+  @if (chargement) {
+    <p class="sous-titre">Chargement…</p>
+  } @else {
+    <div class="carte tableau-conteneur">
+      <table class="tableau">
+        <thead>
+          <tr><th>Prestataire</th><th>Type</th><th>Ville</th><th>Tarif</th><th>Compte</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          @for (p of affiches; track p.id) {
+            <tr>
+              <td>
+                <strong>{{ p.prenom }} {{ p.nom }}</strong><br />
+                <small class="aide">{{ p.email }}</small>
+              </td>
+              <td>
+                @if (p.type === 'BABYSITTING') {
+                  <span class="tag tag-baby">Babysitting</span>
+                } @else {
+                  <span class="tag tag-pet">Pet-sitting</span>
+                }
+              </td>
+              <td>{{ p.ville }}</td>
+              <td>{{ p.tarifHoraire }} DT/h</td>
+              <td><app-statut-compte [statut]="statutDe(p)" /></td>
+              <td>
+                <div class="actions-ligne">
+                  <a class="btn btn-vert btn-petit" [routerLink]="['/admin/prestataires', p.id]">Consulter</a>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="aide">Aucun prestataire dans cette catégorie.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

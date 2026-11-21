@@ -1,0 +1,62 @@
+<div class="conteneur">
+  <h1>Mes disponibilités</h1>
+  <p class="sous-titre">
+    Les clients ne peuvent réserver que sur ces créneaux. Sans aucune disponibilité renseignée,
+    tous les horaires restent proposés.
+  </p>
+
+  <div class="mise-en-page">
+
+    <section class="carte semaine">
+      @if (chargement) {
+        <p class="sous-titre">Chargement…</p>
+      } @else {
+        @for (j of jours; track j.valeur) {
+          <div class="jour">
+            <strong>{{ j.libelle }}</strong>
+            <div class="creneaux">
+              @for (d of parJour(j.valeur); track d.id) {
+                <span class="creneau">
+                  {{ heure(d.heureDebut) }} – {{ heure(d.heureFin) }}
+                  <button type="button" class="retirer" title="Supprimer ce créneau" (click)="supprimer(d)">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </span>
+              } @empty {
+                <span class="aucun">Indisponible</span>
+              }
+            </div>
+          </div>
+        }
+      }
+    </section>
+
+    <form class="carte formulaire" (ngSubmit)="ajouter()">
+      <h2>Ajouter un créneau</h2>
+
+      <label for="jour">Jour</label>
+      <select id="jour" name="jour" [(ngModel)]="jour">
+        @for (j of jours; track j.valeur) {
+          <option [value]="j.valeur">{{ j.libelle }}</option>
+        }
+      </select>
+
+      <div class="deux-colonnes">
+        <div>
+          <label for="debut">De</label>
+          <input id="debut" name="debut" type="time" [(ngModel)]="debut" />
+        </div>
+        <div>
+          <label for="fin">À</label>
+          <input id="fin" name="fin" type="time" [(ngModel)]="fin" />
+        </div>
+      </div>
+
+      @if (erreur) {
+        <p class="erreur">{{ erreur }}</p>
+      }
+
+      <button type="submit" class="btn btn-plein pleine-largeur" [disabled]="enCours">Ajouter le créneau</button>
+    </form>
+  </div>
+</div>

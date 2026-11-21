@@ -1,0 +1,8 @@
+.bloc { padding: 24px 28px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.info { color: var(--gris); }
+.texte { line-height: 1.6; white-space: pre-line; }
+.documents { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.documents li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bordure); }
+.documents small { color: var(--gris); }
+.aucun { color: var(--gris); border-bottom: none !important; }

@@ -3,7 +3,6 @@ package com.safecare.Safecare_Back.controller;
 import com.safecare.Safecare_Back.model.Animal;
 import com.safecare.Safecare_Back.service.AnimalService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,10 +10,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@RequiredArgsConstructor
 public class AnimalController {
 
     private final AnimalService service;
+
+    public AnimalController(AnimalService service) {
+        this.service = service;
+    }
 
     @GetMapping("/clients/{clientId}/animaux")
     public List<Animal> lister(@PathVariable Long clientId) {

@@ -1,0 +1,164 @@
+<form class="carte formulaire" (ngSubmit)="envoyer()">
+
+  @if (!typeFige) {
+  <h2>Type de service</h2>
+  <div class="choix-type">
+    <label class="case">
+      <input type="radio" name="type" value="BABYSITTING" [(ngModel)]="type" [disabled]="typeFige" />
+      <i class="bi bi-person-arms-up"></i>Baby-sitter
+    </label>
+    <label class="case">
+      <input type="radio" name="type" value="PETSITTING" [(ngModel)]="type" [disabled]="typeFige" />
+      <i class="bi bi-house-heart"></i>Pet-sitter
+    </label>
+  </div>
+  }
+
+  <h2 class="titre-section">Identité</h2>
+  <div class="deux-colonnes">
+    <div>
+      <label for="prenom">Prénom</label>
+      <input id="prenom" name="prenom" [(ngModel)]="prenom" />
+    </div>
+    <div>
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" [(ngModel)]="nom" />
+    </div>
+  </div>
+  <div class="deux-colonnes">
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" [(ngModel)]="email" placeholder="exemple@email.com" />
+    </div>
+    <div>
+      <label for="tel">Téléphone</label>
+      <input id="tel" name="telephone" type="tel" [(ngModel)]="telephone" placeholder="+216 …" />
+    </div>
+  </div>
+
+  @if (avecMotDePasse()) {
+    <div class="deux-colonnes">
+      <div>
+        <label for="mdp">Mot de passe (6 caractères minimum)</label>
+        <input id="mdp" name="motDePasse" type="password" [(ngModel)]="motDePasse" autocomplete="new-password" />
+      </div>
+      <div>
+        <label for="mdp2">Confirmer le mot de passe</label>
+        <input id="mdp2" name="confirmation" type="password" [(ngModel)]="confirmation" autocomplete="new-password" />
+      </div>
+    </div>
+  }
+
+  <h2 class="titre-section">Profil public</h2>
+  <div class="deux-colonnes">
+    <div>
+      <label for="ville">Ville</label>
+      <input id="ville" name="ville" list="liste-villes" [(ngModel)]="ville"
+             (ngModelChange)="villeChoisie()" autocomplete="off" />
+      <datalist id="liste-villes">
+        @for (v of villes; track v.nom) {
+          <option [value]="v.nom"></option>
+        }
+      </datalist>
+    </div>
+    <div>
+      <label for="tarif">Tarif horaire (DT)</label>
+      <input id="tarif" name="tarifHoraire" type="number" min="1" step="0.5" [(ngModel)]="tarifHoraire" />
+    </div>
+  </div>
+
+  <label for="description">Présentation</label>
+  <textarea id="description" name="description" rows="4" [(ngModel)]="description"
+            placeholder="Votre expérience, vos qualités, ce que vous proposez…"></textarea>
+
+  <label>Photo de profil (facultatif)</label>
+  <div class="zone-photo" [class.survol]="survol" (click)="champPhoto.click()"
+       (dragover)="$event.preventDefault(); survol = true" (dragleave)="survol = false" (drop)="deposerPhoto($event)">
+    @if (apercuPhoto) {
+      <img [src]="apercuPhoto" alt="Aperçu de la photo" />
+      <span>Glissez une autre photo ou cliquez pour la changer</span>
+    } @else {
+      <i class="bi bi-image"></i>
+      <span>Glissez votre photo ici ou <strong>cliquez pour choisir</strong></span>
+      <small>JPG ou PNG, 5 Mo maximum</small>
+    }
+  </div>
+  <input #champPhoto type="file" accept="image/*" hidden (change)="choisirPhoto($event)" />
+
+  @if (type === 'BABYSITTING') {
+    <div class="deux-colonnes">
+      <div>
+        <label for="nbEnfants">Nombre maximum d'enfants</label>
+        <input id="nbEnfants" name="nbEnfantsMax" type="number" min="1" [(ngModel)]="nbEnfantsMax" />
+      </div>
+      <div>
+        <label class="case decale">
+          <input type="checkbox" name="premiersSecours" [(ngModel)]="premiersSecours" />
+          Formé(e) aux premiers secours
+        </label>
+      </div>
+    </div>
+  } @else {
+    <div class="deux-colonnes">
+      <div>
+        <label for="animaux">Types d'animaux acceptés</label>
+        <input id="animaux" name="typesAnimaux" [(ngModel)]="typesAnimaux" placeholder="Chiens, chats…" />
+      </div>
+      <div>
+        <label class="case decale">
+          <input type="checkbox" name="possedeJardin" [(ngModel)]="possedeJardin" />
+          Je possède un jardin
+        </label>
+      </div>
+    </div>
+  }
+
+  <h2 class="titre-section">Localisation</h2>
+  <p class="aide">Choisir une ville connue remplit automatiquement la position ; vous pouvez l'ajuster.</p>
+  <div class="deux-colonnes">
+    <div>
+      <label for="lat">Latitude</label>
+      <input id="lat" name="latitude" type="number" step="any" [(ngModel)]="latitude" />
+    </div>
+    <div>
+      <label for="lon">Longitude</label>
+      <input id="lon" name="longitude" type="number" step="any" [(ngModel)]="longitude" />
+    </div>
+  </div>
+  <button type="button" class="btn btn-contour btn-petit marge-haut" (click)="utiliserMaPosition()">
+    <i class="bi bi-crosshair"></i>Utiliser ma position
+  </button>
+
+  @if (avecDocuments()) {
+    <h2 class="titre-section">Documents justificatifs</h2>
+    <p class="aide">
+      Pièce d'identité, diplôme, attestation… L'administrateur les vérifie avant d'approuver votre
+      compte. Tant que le compte n'est pas approuvé, votre profil reste masqué.
+    </p>
+    <input type="file" name="fichiers" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="choisirFichiers($event)" />
+    @if (fichiers.length > 0) {
+      <ul class="liste-fichiers">
+        @for (f of fichiers; track f.name) {
+          <li><i class="bi bi-file-earmark-text"></i>{{ f.name }}</li>
+        }
+      </ul>
+    }
+  }
+
+  @if (avecStatut()) {
+    <h2 class="titre-section">Statut du compte</h2>
+    <select name="statutCompte" [(ngModel)]="statutCompte">
+      <option value="EN_ATTENTE">En attente de validation</option>
+      <option value="APPROUVE">Approuvé (visible dans la liste)</option>
+      <option value="REFUSE">Refusé</option>
+    </select>
+  }
+
+  @if (erreurLocale || erreur()) {
+    <p class="erreur">{{ erreurLocale || erreur() }}</p>
+  }
+
+  <button type="submit" class="btn btn-plein pleine-largeur" [disabled]="enCours()">
+    {{ enCours() ? 'Enregistrement…' : libelleBouton() }}
+  </button>
+</form>

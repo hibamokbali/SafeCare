@@ -1,0 +1,84 @@
+<div class="conteneur page-moyenne">
+  <div class="entete-page">
+    <h1>Mon profil</h1>
+    @if (prestataire && !edition) {
+      <button type="button" class="btn btn-contour" (click)="edition = true">
+        <i class="bi bi-pencil"></i>Modifier mon profil
+      </button>
+    }
+  </div>
+
+  @if (erreur && !edition) {
+    <p class="erreur">{{ erreur }}</p>
+  }
+
+  @if (!prestataire) {
+    <p class="sous-titre">Chargement…</p>
+  } @else if (edition) {
+
+    @if (!profilComplet) {
+      <p class="bandeau bandeau-attente">
+        <i class="bi bi-info-circle"></i>Bienvenue ! Complétez votre profil puis déposez vos documents
+        justificatifs : l'administrateur validera ensuite votre compte.
+      </p>
+    }
+
+    <app-form-prestataire
+      [initial]="prestataire"
+      libelleBouton="Enregistrer les modifications"
+      [enCours]="enCours"
+      [erreur]="erreur"
+      (soumis)="enregistrer($event)" />
+    @if (profilComplet) {
+      <button type="button" class="btn btn-contour marge-haut" (click)="edition = false; erreur = ''">Annuler</button>
+    }
+
+  } @else {
+
+    <section class="carte bloc">
+      <div class="haut">
+        <h2>{{ prestataire.prenom }} {{ prestataire.nom }}</h2>
+        <app-statut-compte [statut]="prestataire.statutCompte" />
+      </div>
+      <p class="info"><i class="bi bi-envelope"></i>{{ prestataire.email }}</p>
+      <p class="info"><i class="bi bi-telephone"></i>{{ prestataire.telephone }}</p>
+      <p class="info"><i class="bi bi-geo-alt"></i>{{ prestataire.ville }}</p>
+      <p class="info"><i class="bi bi-cash-coin"></i>{{ prestataire.tarifHoraire }} DT / heure</p>
+      @if (prestataire.type === 'BABYSITTING') {
+        <p class="info"><i class="bi bi-people"></i>Jusqu'à {{ prestataire.nbEnfantsMax }} enfant(s)
+          · {{ prestataire.premiersSecours ? 'premiers secours' : 'sans formation premiers secours' }}</p>
+      } @else {
+        <p class="info"><i class="bi bi-emoji-smile"></i>{{ prestataire.typesAnimaux }}
+          · {{ prestataire.possedeJardin ? 'avec jardin' : 'sans jardin' }}</p>
+      }
+      @if (prestataire.description) {
+        <p class="texte">{{ prestataire.description }}</p>
+      }
+      <app-carte [latitude]="prestataire.latitude" [longitude]="prestataire.longitude" />
+    </section>
+
+    <section class="carte bloc">
+      <h2>Documents justificatifs</h2>
+      <p class="aide">Ils sont examinés par l'administrateur avant la validation de votre compte.</p>
+
+      <ul class="documents">
+        @for (d of prestataire.documents; track d.id) {
+          <li>
+            <span><i class="bi bi-file-earmark-text"></i>{{ d.nomFichier }}
+              @if (d.dateDepot) { <small>— déposé le {{ d.dateDepot | date: 'dd/MM/yyyy' }}</small> }
+            </span>
+                        <span class="actions-ligne">
+              <button type="button" class="btn btn-contour btn-petit" (click)="ouvrir(d.id, d.nomFichier)">Ouvrir</button>
+              <button type="button" class="btn btn-rouge btn-petit" (click)="supprimerDocument(d.id)">Supprimer</button>
+            </span>
+          </li>
+        } @empty {
+          <li class="aucun">Aucun document déposé.</li>
+        }
+      </ul>
+
+      <label for="docs">Ajouter des documents</label>
+      <input id="docs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="ajouterDocuments($event)" />
+    </section>
+  }
+</div>

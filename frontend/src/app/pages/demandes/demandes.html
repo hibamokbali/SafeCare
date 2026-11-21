@@ -2,7 +2,7 @@
     <h1>Demandes de réservation
       @if (prestataire) { de {{ prestataire.prenom }} {{ prestataire.nom }} }
     </h1>
-    <p class="sous-titre">Confirmez ou annulez les demandes reçues. Le visiteur sera informé par email.</p>
+    <p class="sous-titre">Confirmez ou annulez les demandes reçues. Le client sera informé par email.</p>
   
     @if (erreur) {
       <p class="erreur">{{ erreur }}</p>
@@ -15,12 +15,11 @@
         @for (r of demandes; track r.id) {
           <article class="carte demande" [style.--i]="$index">
   
-            <!-- Infos du visiteur et de la prestation -->
             <div class="infos">
-              <h2>{{ r.visiteur.prenom }} {{ r.visiteur.nom }}</h2>
+              <h2>{{ r.client.prenom }} {{ r.client.nom }}</h2>
               <p class="contact">
-                <span><i class="bi bi-telephone"></i>{{ r.visiteur.telephone }}</span>
-                <span><i class="bi bi-envelope"></i>{{ r.visiteur.email }}</span>
+                <span><i class="bi bi-telephone"></i>{{ r.client.telephone }}</span>
+                <span><i class="bi bi-envelope"></i>{{ r.client.email }}</span>
               </p>
               <p><i class="bi bi-calendar3"></i>{{ r.dateDebut | date:'EEEE d MMMM y' }}</p>
               <p><i class="bi bi-clock"></i>{{ r.dateDebut | date:'HH:mm' }} – {{ r.dateFin | date:'HH:mm' }}</p>
@@ -30,7 +29,6 @@
               }
             </div>
   
-            <!-- Statut, montant et actions -->
             <div class="cote">
               @switch (r.statut) {
                 @case ('EN_ATTENTE') { <span class="tag tag-attente">En attente</span> }

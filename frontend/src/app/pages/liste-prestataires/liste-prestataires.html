@@ -2,16 +2,42 @@
   <h1>Nos prestataires</h1>
   <p class="sous-titre">Trouvez une baby-sitter ou un pet-sitter près de chez vous</p>
 
+  <div class="carte filtres">
+    <div class="groupe">
+      <span class="titre-filtre">Catégorie</span>
+      <label class="case"><input type="checkbox" [(ngModel)]="babysitter" />Babysitter</label>
+      <label class="case"><input type="checkbox" [(ngModel)]="petsitter" />Pet-sitter</label>
+    </div>
+    <div class="groupe">
+      <label for="f-ville" class="titre-filtre">Ville</label>
+      <select id="f-ville" [(ngModel)]="ville">
+        <option value="">Toutes les villes</option>
+        @for (v of villes; track v) {
+          <option [value]="v">{{ v }}</option>
+        }
+      </select>
+    </div>
+    <div class="groupe">
+      <label for="f-tarif" class="titre-filtre">Tarif maximum (DT / heure)</label>
+      <input id="f-tarif" type="number" min="0" placeholder="Pas de limite" [(ngModel)]="tarifMax" />
+    </div>
+    @if (filtresActifs) {
+      <button type="button" class="btn btn-contour btn-petit" (click)="reinitialiser()">
+        <i class="bi bi-arrow-counterclockwise"></i>Réinitialiser
+      </button>
+    }
+  </div>
+
   @if (erreur) {
   <p class="erreur">Impossible de charger les prestataires. Vérifiez que le serveur est lancé.</p>
   } @else if (chargement) {
   <p class="sous-titre">Chargement…</p>
   } @else {
+  <p class="compteur">{{ visibles.length }} prestataire{{ visibles.length > 1 ? 's' : '' }}</p>
   <div class="grille">
-    @for (p of prestataires; track p.id) {
+    @for (p of visibles; track p.id) {
     <article class="carte" [style.--i]="$index">
-      <!-- Photo (ou icône si la photo n'existe pas) -->
-      <div class="photo" [class.photo-pet]="p.type === 'PETSITTING'">
+      <a class="photo" [class.photo-pet]="p.type === 'PETSITTING'" [routerLink]="['/prestataires', p.id]">
         @if (p.type === 'BABYSITTING') {
         <i class="bi bi-person-arms-up"></i>
         } @else {
@@ -19,15 +45,14 @@
         }
         <img
           #img
-          [src]="'images/prestataires/' + p.id + '.png'"
+          [src]="photoDe(p)"
           [alt]="p.prenom + ' ' + p.nom"
           (error)="img.remove()"
         />
-      </div>
+      </a>
 
-      <!-- Informations -->
       <div class="infos">
-        <h2>{{ p.prenom }} {{ p.nom }}</h2>
+        <h2><a [routerLink]="['/prestataires', p.id]">{{ p.prenom }} {{ p.nom }}</a></h2>
 
         @if (p.type === 'BABYSITTING') {
         <span class="tag tag-baby"><i class="bi bi-person-arms-up"></i>Babysitting</span>
@@ -42,10 +67,11 @@
           <a class="btn btn-plein" [routerLink]="['/reserver', p.id]">Réserver</a>
           <a class="btn btn-contour" [routerLink]="['/messagerie', p.id]">Contacter</a>
         </div>
+        <a class="lien" [routerLink]="['/prestataires', p.id]">Voir le profil détaillé</a>
       </div>
     </article>
     } @empty {
-    <p class="sous-titre">Aucun prestataire pour le moment.</p>
+    <p class="sous-titre">Aucun prestataire ne correspond à votre recherche.</p>
     }
   </div>
   }

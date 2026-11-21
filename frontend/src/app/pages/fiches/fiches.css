@@ -1,0 +1,16 @@
+.deux-blocs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+h2 { margin-bottom: 16px; }
+.liste { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.fiche { padding: 18px 22px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.fiche h3 { margin-bottom: 4px; }
+.detail { color: var(--gris); }
+.besoins { margin-top: 6px; font-style: italic; color: var(--gris); }
+.vide-texte { color: var(--gris); }
+.formulaire { padding: 24px; }
+.formulaire h3 { margin-bottom: 4px; }
+textarea { resize: vertical; }
+.boutons-form { display: flex; gap: 12px; margin-top: 20px; }
+@media (max-width: 900px) {
+  .deux-blocs { grid-template-columns: 1fr; }
+  .fiche { flex-direction: column; align-items: flex-start; }
+}

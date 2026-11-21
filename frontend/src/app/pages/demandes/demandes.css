@@ -1,6 +1,5 @@
 .liste { display: flex; flex-direction: column; gap: 20px; }
 
-/* Une demande : infos à gauche, statut et actions à droite */
 .demande {
   padding: 28px 32px;
   display: flex;
@@ -28,11 +27,9 @@
 .actions { display: flex; gap: 12px; }
 .actions .btn { display: inline-flex; align-items: center; }
 
-/* Aucune demande */
 .vide { padding: 48px; text-align: center; color: var(--gris); }
 .vide .bi { font-size: 48px; margin: 0 0 12px; display: block; }
 
-/* Petit écran : tout en colonne */
 @media (max-width: 800px) {
   .demande { flex-direction: column; }
   .cote { align-items: flex-start; min-width: 0; }

@@ -1,0 +1,206 @@
+@let s = auth.session();
+
+<section class="hero">
+  <div class="conteneur hero-grille">
+    <div class="hero-texte">
+      <span class="pastille"><i class="bi bi-shield-check"></i>Prestataires vérifiés par notre équipe</span>
+      <h1>Confiez ceux que vous aimez à des <span class="accent-vert">mains </span><span class="accent-corail">de confiance</span>.</h1>
+      <p class="hero-intro">
+        SafeCare met en relation les familles avec des baby-sitters et des pet-sitters qualifiés
+        près de chez elles. Profils contrôlés, disponibilités à jour, réservation en quelques clics.
+      </p>
+
+      <form class="recherche carte" (ngSubmit)="rechercher()">
+        <div class="champ">
+          <i class="bi bi-heart"></i>
+          <select name="type" [(ngModel)]="type" aria-label="Type de garde">
+            <option value="">Tous les services</option>
+            <option value="babysitter">Garde d'enfants</option>
+            <option value="petsitter">Garde d'animaux</option>
+          </select>
+        </div>
+        <div class="champ">
+          <i class="bi bi-geo-alt"></i>
+          <input name="ville" [(ngModel)]="ville" list="villes-accueil" placeholder="Votre ville" autocomplete="off" aria-label="Ville" />
+          <datalist id="villes-accueil">
+            @for (v of villes; track v) { <option [value]="v"></option> }
+          </datalist>
+        </div>
+        <button type="submit" class="btn btn-plein"><i class="bi bi-search"></i>Rechercher</button>
+      </form>
+
+      <ul class="garanties">
+        <li><i class="bi bi-check-circle-fill"></i>Documents contrôlés</li>
+        <li><i class="bi bi-check-circle-fill"></i>Tarif horaire affiché</li>
+        <li><i class="bi bi-check-circle-fill"></i>Confirmation par email</li>
+      </ul>
+    </div>
+
+    <div class="hero-visuel" aria-hidden="true">
+      <div class="forme"></div>
+      <img class="photo p1" src="images/prestataires/4.png" alt="" />
+      <img class="photo p2" src="images/prestataires/6.png" alt="" />
+      <img class="photo p3" src="images/prestataires/9.png" alt="" />
+      <div class="flottant f1">
+        <span class="icone vert"><i class="bi bi-patch-check-fill"></i></span>
+        <div><strong>Compte vérifié</strong><small>Documents validés</small></div>
+      </div>
+      <div class="flottant f2">
+        <span class="icone corail"><i class="bi bi-calendar2-check-fill"></i></span>
+        <div><strong>Réservation confirmée</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="conteneur chiffres">
+  <div class="chiffre"><strong>{{ prestataires.length }}</strong><span>prestataires vérifiés</span></div>
+  <div class="chiffre"><strong>{{ nbBaby }}</strong><span>baby-sitters</span></div>
+  <div class="chiffre"><strong>{{ nbPet }}</strong><span>pet-sitters</span></div>
+  <div class="chiffre"><strong>{{ nbVilles }}</strong><span>villes couvertes</span></div>
+</section>
+
+<section class="conteneur bloc">
+  <p class="surtitre">Nos services</p>
+  <h2>Une garde adaptée à chaque membre de la famille</h2>
+  <div class="services">
+    <article class="service carte">
+      <div class="service-icone peche"><i class="bi bi-balloon-heart"></i></div>
+      <h3>Garde d'enfants</h3>
+      <p>Des baby-sitters expérimentés pour une soirée, un mercredi ou après l'école.</p>
+      <ul>
+        <li><i class="bi bi-check2"></i>Formation aux premiers secours affichée</li>
+        <li><i class="bi bi-check2"></i>Nombre d'enfants accepté indiqué</li>
+        <li><i class="bi bi-check2"></i>Fiches enfants avec besoins particuliers</li>
+      </ul>
+      <a routerLink="/prestataires" [queryParams]="{ type: 'babysitter' }" class="lien">Voir les baby-sitters <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="service carte">
+      <div class="service-icone vert"><i class="bi bi-house-heart"></i></div>
+      <h3>Garde d'animaux</h3>
+      <p>Des pet-sitters attentionnés pour vos chiens, chats et autres compagnons.</p>
+      <ul>
+        <li><i class="bi bi-check2"></i>Types d'animaux acceptés précisés</li>
+        <li><i class="bi bi-check2"></i>Jardin disponible ou non</li>
+        <li><i class="bi bi-check2"></i>Fiches animaux avec leurs habitudes</li>
+      </ul>
+      <a routerLink="/prestataires" [queryParams]="{ type: 'petsitter' }" class="lien">Voir les pet-sitters <i class="bi bi-arrow-right"></i></a>
+    </article>
+  </div>
+</section>
+
+<section class="etapes-fond">
+  <div class="conteneur bloc">
+    <p class="surtitre">Comment ça marche</p>
+    <h2>Trois étapes, et vous êtes serein</h2>
+    <div class="etapes">
+      <div class="etape">
+        <span class="numero">1</span>
+        <i class="bi bi-search-heart"></i>
+        <h3>Trouvez</h3>
+        <p>Filtrez par service, ville et tarif, puis consultez le profil, la localisation et les disponibilités.</p>
+      </div>
+      <div class="etape">
+        <span class="numero">2</span>
+        <i class="bi bi-chat-heart"></i>
+        <h3>Échangez et réservez</h3>
+        <p>Posez vos questions par la messagerie, puis envoyez votre demande : le montant est calculé tout de suite.</p>
+      </div>
+      <div class="etape">
+        <span class="numero">3</span>
+        <i class="bi bi-envelope-check"></i>
+        <h3>Recevez la confirmation</h3>
+        <p>Le prestataire accepte votre demande et vous êtes prévenu par email à chaque étape.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (aLaUne.length > 0) {
+  <section class="conteneur bloc">
+    <div class="entete-bloc">
+      <div>
+        <p class="surtitre">Ils sont sur SafeCare</p>
+        <h2>Quelques prestataires vérifiés</h2>
+      </div>
+      <a routerLink="/prestataires" class="btn btn-contour">Voir tous les prestataires</a>
+    </div>
+    <div class="une">
+      @for (p of aLaUne; track p.id) {
+        <a class="profil carte" [routerLink]="['/prestataires', p.id]">
+          <div class="profil-photo" [class.pet]="p.type === 'PETSITTING'">
+            <i class="bi" [class.bi-person-heart]="p.type === 'BABYSITTING'" [class.bi-house-heart]="p.type === 'PETSITTING'"></i>
+            <img [src]="photoDe(p)" [alt]="p.prenom" (error)="photoManquante($event)" />
+          </div>
+          <div class="profil-corps">
+            <div class="profil-ligne">
+              <h3>{{ p.prenom }} {{ p.nom }}</h3>
+              <span class="verifie" title="Compte vérifié"><i class="bi bi-patch-check-fill"></i></span>
+            </div>
+            <p class="aide"><i class="bi bi-geo-alt"></i>{{ p.ville }}</p>
+            <div class="profil-ligne">
+              @if (p.type === 'BABYSITTING') {
+                <span class="tag tag-baby">Babysitting</span>
+              } @else {
+                <span class="tag tag-pet">Pet-sitting</span>
+              }
+              <span class="montant">{{ p.tarifHoraire }} DT/h</span>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<section class="conteneur bloc">
+  <p class="surtitre">Pourquoi SafeCare</p>
+  <h2>La sécurité avant tout</h2>
+  <div class="atouts">
+    <div class="atout"><i class="bi bi-person-check"></i><h3>Comptes validés</h3><p>Chaque prestataire dépose ses justificatifs. Son profil n'apparaît qu'après validation par l'administrateur.</p></div>
+    <div class="atout"><i class="bi bi-calendar-week"></i><h3>Disponibilités réelles</h3><p>Vous réservez uniquement sur les créneaux où le prestataire est disponible.</p></div>
+    <div class="atout"><i class="bi bi-chat-dots"></i><h3>Messagerie intégrée</h3><p>Discutez avec le prestataire avant de réserver, sans partager votre numéro.</p></div>
+    <div class="atout"><i class="bi bi-lock"></i><h3>Données protégées</h3><p>Mots de passe chiffrés et informations personnelles visibles seulement par les personnes concernées.</p></div>
+  </div>
+</section>
+
+@if (!s) {
+  <section class="conteneur">
+    <div class="bandeau-cta">
+      <div>
+        <h2>Vous êtes baby-sitter ou pet-sitter ?</h2>
+        <p>Créez votre profil gratuitement, indiquez vos disponibilités et recevez des demandes près de chez vous.</p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/inscription" [queryParams]="{ type: 'prestataire' }" class="btn btn-blanc">Devenir prestataire</a>
+        <a routerLink="/inscription" class="btn btn-transparent">Je suis un parent</a>
+      </div>
+    </div>
+  </section>
+}
+
+<footer class="pied">
+  <div class="conteneur pied-grille">
+    <div>
+      <img src="logo-complet.png" alt="SafeCare" class="pied-logo" />
+      <p class="aide">La plateforme tunisienne qui relie les familles à des baby-sitters et pet-sitters vérifiés.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a routerLink="/prestataires" [queryParams]="{ type: 'babysitter' }">Garde d'enfants</a>
+      <a routerLink="/prestataires" [queryParams]="{ type: 'petsitter' }">Garde d'animaux</a>
+      <a routerLink="/prestataires">Tous les prestataires</a>
+    </div>
+    <div>
+      <h4>Compte</h4>
+      <a routerLink="/connexion">Connexion</a>
+      <a routerLink="/inscription">Inscription parent</a>
+      <a routerLink="/inscription" [queryParams]="{ type: 'prestataire' }">Devenir prestataire</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><i class="bi bi-envelope"></i>safecare.tn&#64;gmail.com</p>
+      <p><i class="bi bi-geo-alt"></i>Tunis, Tunisie</p>
+    </div>
+  </div>
+</footer>

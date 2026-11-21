@@ -3,7 +3,6 @@ package com.safecare.Safecare_Back.controller;
 import com.safecare.Safecare_Back.model.Disponibilite;
 import com.safecare.Safecare_Back.service.DisponibiliteService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,10 +13,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
-@RequiredArgsConstructor
 public class DisponibiliteController {
 
     private final DisponibiliteService service;
+
+    public DisponibiliteController(DisponibiliteService service) {
+        this.service = service;
+    }
 
     @GetMapping("/prestataires/{prestataireId}/disponibilites")
     public List<Disponibilite> lister(@PathVariable Long prestataireId) {
@@ -46,7 +48,6 @@ public class DisponibiliteController {
         service.supprimer(id);
     }
 
-    /** Vérifie la disponibilité d'un prestataire sur un créneau. */
     @GetMapping("/prestataires/{prestataireId}/disponible")
     public Map<String, Boolean> estDisponible(
             @PathVariable Long prestataireId,

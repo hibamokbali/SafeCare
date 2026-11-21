@@ -1,13 +1,40 @@
 <header>
-    <div class="conteneur barre">
-      <span class="logo">
-        <img src="logo.png" alt="Logo SafeCare">
-        <span class="logo-safe">Safe</span><span class="logo-care">Care</span>
-      </span>
-      <nav>
-        <a routerLink="demandes" routerLinkActive="actif">Demandes</a>
-        <a routerLink="messagerie" routerLinkActive="actif">Messagerie</a>
-      </nav>
+  <div class="conteneur barre">
+    <a routerLink="/" class="logo">
+      <img src="logo.png" alt="Logo SafeCare">
+      <span class="logo-safe">Safe</span><span class="logo-care">Care</span>
+    </a>
+    <nav>
+      <a routerLink="demandes" routerLinkActive="actif">Demandes</a>
+      <a routerLink="disponibilites" routerLinkActive="actif">Disponibilités</a>
+      <a routerLink="messagerie" routerLinkActive="actif">Messagerie</a>
+      <a routerLink="profil" routerLinkActive="actif">Mon profil</a>
+    </nav>
+    <div class="compte">
+      @if (prestataire) {
+        <span class="bonjour">{{ prestataire.prenom }} {{ prestataire.nom }}</span>
+      }
+      <button type="button" class="btn btn-contour btn-petit" (click)="deconnecter()">Déconnexion</button>
     </div>
-  </header>
-  <main><router-outlet /></main>
+  </div>
+</header>
+
+@if (prestataire?.statutCompte === 'EN_ATTENTE') {
+  <div class="conteneur">
+    <div class="bandeau bandeau-attente" style="margin-top: 24px; margin-bottom: 0">
+      <i class="bi bi-hourglass-split"></i>
+      <span>Votre compte est en attente de validation par l'administrateur. Tant qu'il n'est pas
+        approuvé, votre profil n'apparaît pas dans la liste des prestataires.</span>
+    </div>
+  </div>
+} @else if (prestataire?.statutCompte === 'REFUSE') {
+  <div class="conteneur">
+    <div class="bandeau bandeau-refuse" style="margin-top: 24px; margin-bottom: 0">
+      <i class="bi bi-x-octagon"></i>
+      <span>Votre compte a été refusé. Vérifiez vos documents justificatifs dans « Mon profil »
+        et contactez l'administrateur.</span>
+    </div>
+  </div>
+}
+
+<main><router-outlet /></main>

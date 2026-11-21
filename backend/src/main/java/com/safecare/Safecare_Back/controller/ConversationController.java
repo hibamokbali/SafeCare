@@ -3,19 +3,20 @@ package com.safecare.Safecare_Back.controller;
 import com.safecare.Safecare_Back.model.Conversation;
 import com.safecare.Safecare_Back.model.Message;
 import com.safecare.Safecare_Back.service.ConversationService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/** US-04 : messagerie interne. */
 @RestController
 @RequestMapping("/api/conversations")
-@RequiredArgsConstructor
 public class ConversationController {
 
     private final ConversationService service;
+
+    public ConversationController(ConversationService service) {
+        this.service = service;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -43,7 +44,7 @@ public class ConversationController {
         return service.consulterMessages(id);
     }
 
-    /** Conversations d'un prestataire ou d'un client (un des deux paramètres). */
+    // Conversations d'un prestataire ou d'un client (un des deux paramètres).
     @GetMapping
     public List<Conversation> lister(@RequestParam(required = false) Long prestataireId,
                                      @RequestParam(required = false) Long clientId) {

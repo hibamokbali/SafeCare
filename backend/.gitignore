@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secrets et sauvegardes (Sprint 3) ###
+application-local.properties
+_sauvegarde_avant_sprint3/
+uploads/

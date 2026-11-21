@@ -1,11 +1,9 @@
-/* Grille des cartes */
 .grille {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 32px;
 }
 
-/* Carte : apparition décalée + soulèvement au survol */
 .carte {
   overflow: hidden;
   display: flex;
@@ -19,7 +17,6 @@
   box-shadow: 0 12px 24px rgba(0, 0, 0, .10);
 }
 
-/* Zone photo : pêche pour babysitting, vert clair pour pet-sitting */
 .photo {
   position: relative;
   overflow: hidden;
@@ -31,7 +28,6 @@
 }
 .photo-pet { background: var(--vert-clair); }
 
-/* Icône de secours (visible seulement s'il n'y a pas de photo) */
 .photo .bi {
   font-size: 96px;
   color: var(--corail);
@@ -42,7 +38,6 @@
 .photo-pet .bi { color: var(--vert); }
 .carte:hover .photo .bi { transform: scale(1.1); }
 
-/* Photo posée par-dessus l'icône */
 .photo img {
   position: absolute;
   inset: 0;
@@ -53,7 +48,6 @@
 }
 .carte:hover .photo img { transform: scale(1.05); }
 
-/* Informations */
 .infos {
   padding: 20px 24px 24px;
   display: flex;
@@ -65,7 +59,6 @@ h2 { font-size: 20px; font-weight: 600; }
 .ville { color: var(--gris); }
 .tarif { font-size: 18px; font-weight: 700; }
 
-/* Boutons Réserver / Contacter */
 .boutons { display: flex; gap: 12px; width: 100%; margin-top: 6px; }
 .boutons .btn {
   flex: 1;
@@ -73,3 +66,20 @@ h2 { font-size: 20px; font-weight: 600; }
   align-items: center;
   justify-content: center;
 }
+
+.filtres {
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: flex-end;
+}
+.filtres:hover { transform: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+.groupe { display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+.groupe .case { margin: 2px 0; }
+.titre-filtre { font-weight: 600; font-size: 15px; margin: 0 0 4px; display: block; }
+.compteur { color: var(--gris); margin-bottom: 16px; }
+.infos h2 a:hover { color: var(--vert); }
+.photo { display: flex; }

@@ -1,0 +1,97 @@
+<div class="conteneur">
+  <a routerLink="/prestataires" class="lien retour"><i class="bi bi-arrow-left"></i>Retour aux prestataires</a>
+
+  @if (erreurChargement) {
+    <p class="erreur">Prestataire introuvable.</p>
+  } @else if (!prestataire) {
+    <p class="sous-titre">Chargement…</p>
+  } @else if (!consultable) {
+    <div class="carte carte-vide">
+      <i class="bi bi-eye-slash"></i>
+      <p>Ce profil n'est pas encore disponible.</p>
+    </div>
+  } @else {
+    <div class="profil">
+
+      <div class="principal">
+        <section class="carte entete">
+          <div class="photo" [class.photo-pet]="prestataire.type === 'PETSITTING'">
+            @if (prestataire.type === 'BABYSITTING') {
+              <i class="bi bi-person-arms-up"></i>
+            } @else {
+              <i class="bi bi-house-heart"></i>
+            }
+            <img #img [src]="photoDe(prestataire)" [alt]="prestataire.prenom + ' ' + prestataire.nom" (error)="img.remove()" />
+          </div>
+          <div class="identite">
+            <h1>{{ prestataire.prenom }} {{ prestataire.nom }}</h1>
+            @if (prestataire.type === 'BABYSITTING') {
+              <span class="tag tag-baby"><i class="bi bi-person-arms-up"></i>Babysitting</span>
+            } @else {
+              <span class="tag tag-pet"><i class="bi bi-house-heart"></i>Pet-sitting</span>
+            }
+            <p class="ville"><i class="bi bi-geo-alt"></i>{{ prestataire.ville }}</p>
+            <p class="tarif">{{ prestataire.tarifHoraire }} DT / heure</p>
+          </div>
+        </section>
+
+        <section class="carte bloc">
+          <h2>À propos</h2>
+          <p class="texte">{{ prestataire.description || "Ce prestataire n'a pas encore rédigé de présentation." }}</p>
+
+          <ul class="details">
+            @if (prestataire.type === 'BABYSITTING') {
+              <li><i class="bi bi-people"></i>Jusqu'à {{ prestataire.nbEnfantsMax }} enfant{{ (prestataire.nbEnfantsMax ?? 1) > 1 ? 's' : '' }}</li>
+              <li>
+                <i class="bi" [class.bi-patch-check]="prestataire.premiersSecours" [class.bi-dash-circle]="!prestataire.premiersSecours"></i>
+                {{ prestataire.premiersSecours ? 'Formé(e) aux premiers secours' : 'Pas de formation aux premiers secours indiquée' }}
+              </li>
+            } @else {
+              <li><i class="bi bi-emoji-smile"></i>Animaux acceptés : {{ prestataire.typesAnimaux }}</li>
+              <li>
+                <i class="bi" [class.bi-tree]="prestataire.possedeJardin" [class.bi-dash-circle]="!prestataire.possedeJardin"></i>
+                {{ prestataire.possedeJardin ? "Dispose d'un jardin" : 'Pas de jardin' }}
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="carte bloc">
+          <h2>Localisation</h2>
+          <p class="ville"><i class="bi bi-geo-alt"></i>{{ prestataire.ville }}</p>
+          <app-carte [latitude]="prestataire.latitude" [longitude]="prestataire.longitude" />
+        </section>
+      </div>
+
+      <aside class="lateral">
+        <section class="carte bloc">
+          <h2>Disponibilités</h2>
+          @if (aDesDisponibilites) {
+            <ul class="semaine">
+              @for (j of jours; track j.valeur) {
+                @let liste = creneaux(j.valeur);
+                @if (liste.length > 0) {
+                  <li>
+                    <strong>{{ j.libelle }}</strong>
+                    <span>
+                      @for (c of liste; track c.id) {
+                        <span class="creneau">{{ heure(c.heureDebut) }} – {{ heure(c.heureFin) }}</span>
+                      }
+                    </span>
+                  </li>
+                }
+              }
+            </ul>
+          } @else {
+            <p class="aide">Aucune disponibilité renseignée pour le moment : contactez le prestataire.</p>
+          }
+        </section>
+
+        <div class="actions-profil">
+          <a class="btn btn-plein" [routerLink]="['/reserver', prestataire.id]">Réserver</a>
+          <a class="btn btn-contour" [routerLink]="['/messagerie', prestataire.id]">Contacter</a>
+        </div>
+      </aside>
+    </div>
+  }
+</div>

@@ -1,0 +1,10 @@
+.boite { max-width: 720px; margin: 48px auto 0; padding: 36px 40px; }
+.boite h1 { font-size: 28px; margin: 0 0 4px; }
+.intro { color: var(--gris); margin-bottom: 16px; }
+.label { font-weight: 500; margin-bottom: -6px; }
+.choix { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.cadre-prestataire { margin-top: 20px; padding: 14px 18px; border: 2px dashed var(--bordure); border-radius: 12px; }
+.cadre-prestataire .case { margin: 0; }
+.cadre-prestataire .aide { margin-top: 6px; }
+.boite .btn { margin-top: 20px; }
+.bas { margin-top: 16px; text-align: center; color: var(--gris); }

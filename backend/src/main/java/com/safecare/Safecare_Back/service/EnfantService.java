@@ -4,7 +4,6 @@ import com.safecare.Safecare_Back.model.Client;
 import com.safecare.Safecare_Back.model.Enfant;
 import com.safecare.Safecare_Back.repository.ClientRepository;
 import com.safecare.Safecare_Back.repository.EnfantRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,11 +12,15 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class EnfantService {
 
     private final EnfantRepository enfantRepository;
     private final ClientRepository clientRepository;
+
+    public EnfantService(EnfantRepository enfantRepository, ClientRepository clientRepository) {
+        this.enfantRepository = enfantRepository;
+        this.clientRepository = clientRepository;
+    }
 
     @Transactional(readOnly = true)
     public List<Enfant> listerParClient(Long clientId) {

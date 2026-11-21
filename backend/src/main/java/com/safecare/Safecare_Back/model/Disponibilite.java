@@ -29,10 +29,6 @@ public class Disponibilite {
     @JsonIgnore
     private Prestataire prestataire;
 
-    /**
-     * Vérifie si la disponibilité couvre l'intervalle [debut, fin].
-     * Les heures doivent être le même jour (jour de la semaine).
-     */
     public boolean estDisponible(LocalTime debut, LocalTime fin) {
         if (debut == null || fin == null || heureDebut == null || heureFin == null) {
             return false;

@@ -5,7 +5,6 @@ import com.safecare.Safecare_Back.repository.ConversationRepository;
 import com.safecare.Safecare_Back.repository.MessageRepository;
 import com.safecare.Safecare_Back.repository.PrestataireRepository;
 import com.safecare.Safecare_Back.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,9 +13,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** US-04 : messagerie interne entre un client et un prestataire. */
 @Service
-@RequiredArgsConstructor
 public class ConversationService {
 
     private final ConversationRepository conversationRepository;
@@ -24,6 +21,19 @@ public class ConversationService {
     private final PrestataireRepository prestataireRepository;
     private final UserRepository userRepository;
     private final ClientService clientService;
+
+    public ConversationService(
+            ConversationRepository conversationRepository,
+            MessageRepository messageRepository,
+            PrestataireRepository prestataireRepository,
+            UserRepository userRepository,
+            ClientService clientService) {
+        this.conversationRepository = conversationRepository;
+        this.messageRepository = messageRepository;
+        this.prestataireRepository = prestataireRepository;
+        this.userRepository = userRepository;
+        this.clientService = clientService;
+    }
 
     @Transactional
     public Conversation demarrer(Long expediteurId, Long destinataireId, String contenu) {
@@ -96,7 +106,7 @@ public class ConversationService {
                         "Conversation introuvable : " + id));
     }
 
-    /** Messages d'une conversation, du plus ancien au plus récent. */
+    // Messages d'une conversation, du plus ancien au plus récent.
     @Transactional(readOnly = true)
     public List<Message> consulterMessages(Long conversationId) {
         return new ArrayList<>(trouverParId(conversationId).getMessages());
@@ -111,8 +121,6 @@ public class ConversationService {
     public List<Conversation> listerParClient(Long clientId) {
         return conversationRepository.findByClientId(clientId);
     }
-
-    // ---------- utilitaire ----------
 
     private Message ajouterMessage(Conversation conversation, User expediteur, String contenu) {
         if (contenu == null || contenu.isBlank())

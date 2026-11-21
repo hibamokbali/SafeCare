@@ -17,9 +17,12 @@ public class ClientController {
         this.clientService = clientService;
     }
 
-    // Trouve le client par email, ou le crée s'il n'existe pas
     @PostMapping
     public Client identifier(@RequestBody Client c) {
         return clientService.trouverOuCreer(c.getNom(), c.getPrenom(), c.getEmail(), c.getTelephone());
+    }
+    @PostMapping("/inscription")
+    public Client inscrire(@RequestBody Client c) {
+        return clientService.inscrire(c);
     }
 }
