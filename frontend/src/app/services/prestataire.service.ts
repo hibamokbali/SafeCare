@@ -22,6 +22,11 @@ export class PrestataireService {
     return this.http.get<Prestataire>(`${this.url}/${id}`);
   }
 
+  // US-20 : score, badge, noteMoyenne, penalite, criteres[]
+  score(id: number): Observable<Prestataire> {
+    return this.http.get<Prestataire>(`${this.url}/${id}/score`);
+  }
+
   // le back a deux URL selon le type
   creer(p: Partial<Prestataire>): Observable<Prestataire> {
     return this.http.post<Prestataire>(`${this.api}/${this.pointEntree(p)}`, this.corps(p));

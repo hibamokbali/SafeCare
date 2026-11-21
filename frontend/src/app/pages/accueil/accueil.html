@@ -153,6 +153,24 @@
   </section>
 }
 
+@if (avisParents.length > 0) {
+  <section class="conteneur bloc">
+    <p class="surtitre">Ils nous font confiance</p>
+    <h2>Ce que disent les parents</h2>
+    <div class="avis-parents">
+      @for (x of avisParents; track x.avis.id) {
+        <figure class="carte avis-carte">
+          <app-etoiles [note]="x.avis.note" />
+          <blockquote>« {{ x.avis.commentaire }} »</blockquote>
+          <figcaption>
+            Un parent · avis sur <a class="lien" [routerLink]="['/prestataires', x.prestataire.id]">{{ x.prestataire.prenom }} {{ x.prestataire.nom }}</a>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+}
+
 <section class="conteneur bloc">
   <p class="surtitre">Pourquoi SafeCare</p>
   <h2>La sécurité avant tout</h2>

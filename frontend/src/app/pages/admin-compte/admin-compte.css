@@ -10,3 +10,13 @@ h1 { margin-top: 12px; }
 .documents li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .documents li .btn { margin-left: auto; }
 @media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } }
+
+.score-admin { margin-top: 24px; gap: 14px; }
+.score-entete { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.score-resume { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.score-resume .grand { font-size: 30px; font-weight: 800; }
+.score-resume .grand small { font-size: 16px; color: var(--gris); font-weight: 500; }
+.criteres { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px 24px; }
+.critere label { margin: 8px 0 6px; }
+.critere-saisie { display: flex; gap: 10px; align-items: center; }
+.critere-saisie input { max-width: 110px; }

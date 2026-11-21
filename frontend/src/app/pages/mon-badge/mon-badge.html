@@ -1,0 +1,115 @@
+<div class="conteneur">
+  <h1>Mon badge</h1>
+  <p class="sous-titre">Votre niveau de confiance auprès des familles, calculé sur 20 points.</p>
+
+  @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
+  } @else if (!prestataire) {
+    <p class="sous-titre">Chargement…</p>
+  } @else {
+
+    <section class="carte score">
+      <div class="medaille" [class]="'medaille b-' + info.code.toLowerCase()"><i class="bi" [class]="info.icone"></i></div>
+
+      <div class="score-centre">
+        <small class="surtitre-score">Votre score</small>
+        <p class="grand-score"><strong>{{ score | number:'1.0-1' }}</strong><span> / 20</span></p>
+        <app-badge [badge]="prestataire.badge" />
+
+        <div class="piste" aria-hidden="true">
+          <div class="barre-prog"><span [style.width.%]="score / 20 * 100"></span></div>
+          @for (r of reperes; track r) {
+            <i class="repere" [style.left.%]="r / 20 * 100"><small>{{ r }}</small></i>
+          }
+        </div>
+
+        @if (suivant) {
+          <p class="manque"><i class="bi bi-info-circle"></i>Il vous manque <strong>{{ manquants | number:'1.0-1' }} point{{ manquants > 1 ? 's' : '' }}</strong> pour atteindre le badge <strong>{{ suivant.libelle }}</strong>.</p>
+        } @else {
+          <p class="manque"><i class="bi bi-stars"></i>Bravo, vous avez atteint le niveau maximum.</p>
+        }
+      </div>
+
+      <dl class="resume">
+        <div>
+          <dt>Note moyenne</dt>
+          <dd>
+            @if (noteMoyenne > 0) { <app-etoiles [note]="noteMoyenne" /> <strong>{{ noteMoyenne | number:'1.0-1' }}/5</strong> }
+            @else { <span class="aide">Pas encore d'avis</span> }
+          </dd>
+        </div>
+        <div>
+          <dt>Pénalité</dt>
+          <dd>{{ penalite > 0 ? '− ' + (penalite | number:'1.0-1') + ' pt' : 'Aucune' }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <h2 class="titre-section">Échelle des niveaux</h2>
+    <div class="echelle">
+      @for (n of niveaux; track n.code) {
+        <div class="niveau carte" [class.courant]="n.code === info.code" [class.atteint]="niveauAtteint(n.min) && n.code !== info.code">
+          @if (n.code === info.code) { <span class="etiquette">Niveau actuel</span> }
+          <i class="bi" [class]="n.icone"></i>
+          <strong>{{ n.libelle }}</strong>
+          <small>{{ n.min }} – {{ n.max }} pts</small>
+        </div>
+      }
+    </div>
+
+    <h2 class="titre-section">Détail du score</h2>
+    <div class="carte tableau-conteneur">
+      <table class="tableau detail-score">
+        <thead>
+          <tr><th>Critère</th><th>Points obtenus</th><th>Points max</th><th class="col-prog">Progression</th><th>Statut</th></tr>
+        </thead>
+        <tbody>
+          @for (c of criteres; track c.id) {
+            <tr [class.ameliorer]="c.points < c.pointsMax">
+              <td>{{ c.libelle }}</td>
+              <td><strong>{{ c.points | number:'1.0-1' }}</strong></td>
+              <td>{{ c.pointsMax }}</td>
+              <td><div class="barre-prog" [class.orange]="c.points < c.pointsMax"><span [style.width.%]="pourcent(c.points, c.pointsMax)"></span></div></td>
+              <td>
+                @if (c.points >= c.pointsMax) { <span class="tag tag-confirme"><i class="bi bi-check-lg"></i>Complet</span> }
+                @else { <span class="tag tag-attente"><i class="bi bi-exclamation-triangle"></i>À améliorer</span> }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="aide">Vos critères n'ont pas encore été évalués par l'administrateur.</td></tr>
+          }
+          <tr [class.ameliorer]="bonus < 3">
+            <td>Bonus avis @if (noteMoyenne > 0) { <small class="aide">(moyenne {{ noteMoyenne | number:'1.0-1' }})</small> }</td>
+            <td><strong>{{ bonus }}</strong></td>
+            <td>3</td>
+            <td><div class="barre-prog" [class.orange]="bonus < 3"><span [style.width.%]="pourcent(bonus, 3)"></span></div></td>
+            <td>
+              @if (bonus >= 3) { <span class="tag tag-confirme"><i class="bi bi-check-lg"></i>Complet</span> }
+              @else { <span class="tag tag-attente"><i class="bi bi-exclamation-triangle"></i>À améliorer</span> }
+            </td>
+          </tr>
+          @if (penalite > 0) {
+            <tr class="penalite">
+              <td>Pénalité (sanctions)</td>
+              <td><strong>− {{ penalite | number:'1.0-1' }}</strong></td>
+              <td>—</td><td></td>
+              <td><span class="tag tag-refuse">Sanction</span></td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Total</td>
+            <td>{{ score | number:'1.0-1' }}</td>
+            <td>20</td>
+            <td><div class="barre-prog"><span [style.width.%]="score / 20 * 100"></span></div></td>
+            <td><app-badge [badge]="prestataire.badge" /></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    @if (nbAmeliorables > 0) {
+      <p class="aide astuce"><i class="bi bi-info-circle"></i>Les critères sont notés par l'administrateur après vérification de vos documents : ajoutez vos justificatifs dans « Mon profil » pour les améliorer.</p>
+    }
+  }
+</div>

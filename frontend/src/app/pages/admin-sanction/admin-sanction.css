@@ -1,0 +1,23 @@
+.retour { display: inline-flex; align-items: center; margin-top: 32px; }
+h1 { margin-top: 12px; }
+.identite { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.chiffres-score { display: flex; gap: 12px; }
+.mini { border: 1px solid var(--bordure); border-radius: 12px; padding: 8px 16px; display: grid; gap: 4px; justify-items: start; }
+.mini small { color: var(--gris); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.mini strong { font-size: 20px; }
+.resultat { margin-bottom: 24px; }
+.colonnes { align-items: start; gap: 24px; }
+.formulaire-sanction { padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; }
+.stepper { display: flex; gap: 10px; align-items: center; }
+.stepper input { max-width: 120px; text-align: center; font-weight: 700; }
+.stepper .btn { width: 40px; padding: 0; font-size: 18px; }
+.formulaire-sanction .actions-ligne { margin-top: 18px; justify-content: flex-end; }
+.btn-rouge-plein { background: var(--rouge); color: #fff; border: none; }
+.apercu { padding: 24px 28px; display: grid; gap: 10px; }
+.apercu p { display: flex; justify-content: space-between; gap: 12px; }
+.apercu p span:first-child { color: var(--gris); }
+.apercu hr { border: none; border-top: 1px dashed var(--bordure); }
+.apercu .nouveau strong { font-size: 20px; }
+.apercu .transition { justify-content: center; align-items: center; gap: 12px; margin-top: 4px; }
+.apercu .transition .bi { margin: 0; color: var(--gris); }
+@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } }

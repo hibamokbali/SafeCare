@@ -4,10 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PrestataireService } from '../../services/prestataire.service';
 import { estApprouve, Prestataire } from '../../models/prestataire';
+import { DecimalPipe } from '@angular/common';
+import { BadgeNiveau } from '../../shared/badge';
 
 @Component({
   selector: 'app-liste-prestataires',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, DecimalPipe, BadgeNiveau],
   templateUrl: './liste-prestataires.html',
   styleUrl: './liste-prestataires.css',
 })

@@ -1,0 +1,12 @@
+.carte-chiffre small .bi { margin-right: 6px; }
+.carte-chiffre strong .sur { font-size: 18px; color: var(--gris); font-weight: 500; }
+.colonnes { align-items: start; gap: 24px; }
+.bloc-stat { padding: 24px 28px; display: grid; gap: 14px; }
+.bloc-stat h2 { margin-bottom: 4px; }
+.ligne-stat { display: grid; grid-template-columns: 110px 1fr 40px 44px; gap: 12px; align-items: center; }
+.ligne-stat .nb { text-align: right; }
+.ligne-stat .pct { text-align: right; margin: 0; }
+.bloc-stat .tableau th, .bloc-stat .tableau td { padding: 10px 8px; }
+.bloc-stat tfoot td { font-weight: 700; border-bottom: none; background: var(--fond); }
+.col-part { width: 45%; }
+@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } }

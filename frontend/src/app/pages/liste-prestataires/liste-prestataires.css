@@ -83,3 +83,7 @@ h2 { font-size: 20px; font-weight: 600; }
 .compteur { color: var(--gris); margin-bottom: 16px; }
 .infos h2 a:hover { color: var(--vert); }
 .photo { display: flex; }
+
+.reputation { display: flex; align-items: center; gap: 10px; }
+.note { color: #B5810C; font-weight: 600; font-size: 14px; }
+.note .bi { color: #E0A21B; margin-right: 3px; }

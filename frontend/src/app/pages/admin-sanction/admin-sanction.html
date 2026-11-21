@@ -1,0 +1,89 @@
+<div class="conteneur page-moyenne">
+  <a routerLink="/admin/prestataires" class="lien retour"><i class="bi bi-arrow-left"></i>Retour à la liste</a>
+
+  @if (!prestataire) {
+    @if (erreur) { <p class="erreur">{{ erreur }}</p> } @else { <p class="sous-titre">Chargement…</p> }
+  } @else {
+    <h1>Sanctionner un prestataire</h1>
+    <p class="sous-titre">Retirez des points à un prestataire suite à un manquement.</p>
+
+    <section class="carte identite">
+      <div>
+        <h2>{{ prestataire.prenom }} {{ prestataire.nom }}</h2>
+        <p class="aide">
+          {{ prestataire.type === 'BABYSITTING' ? 'Baby-sitter' : 'Pet-sitter' }} · <i class="bi bi-geo-alt"></i>{{ prestataire.ville }}
+          · <a class="lien" [routerLink]="['/admin/prestataires', prestataire.id]">Voir le compte</a>
+        </p>
+      </div>
+      <div class="chiffres-score">
+        <div class="mini"><small>Score actuel</small><strong>{{ score | number:'1.0-1' }} / 20</strong></div>
+        <div class="mini"><small>Badge</small><app-badge [badge]="prestataire.badge" /></div>
+      </div>
+    </section>
+
+    @if (resultat) {
+      <div class="bandeau bandeau-ok resultat" role="status">
+        <i class="bi bi-check-circle"></i>
+        <span>Sanction appliquée : {{ resultat.retires }} point{{ resultat.retires > 1 ? 's' : '' }} retiré{{ resultat.retires > 1 ? 's' : '' }}.
+          <strong>Nouveau score : {{ resultat.score | number:'1.0-1' }} / 20</strong> —
+          nouveau badge : <app-badge [badge]="prestataire.badge" /></span>
+      </div>
+    }
+    @if (erreur) {
+      <p class="erreur">{{ erreur }}</p>
+    }
+
+    <div class="deux-colonnes colonnes">
+      <form class="carte formulaire-sanction" (ngSubmit)="demander()">
+        <h2>Détails de la sanction</h2>
+        <label for="points">Points à retirer *</label>
+        <div class="stepper">
+          <button type="button" class="btn btn-contour btn-petit" aria-label="Retirer 1 point de moins" (click)="ajuster(-1)">−</button>
+          <input id="points" name="points" type="number" min="0.5" step="0.5" [(ngModel)]="points" />
+          <button type="button" class="btn btn-contour btn-petit" aria-label="Retirer 1 point de plus" (click)="ajuster(1)">+</button>
+        </div>
+        <p class="aide">Le score ne peut pas descendre en dessous de 0.</p>
+        <div class="actions-ligne">
+          <a class="btn btn-contour" [routerLink]="['/admin/prestataires', prestataire.id]">Annuler</a>
+          <button type="submit" class="btn btn-rouge-plein" [disabled]="!pointsValides || score <= 0">
+            <i class="bi bi-exclamation-triangle"></i>Appliquer la sanction
+          </button>
+        </div>
+      </form>
+
+      <aside class="carte apercu">
+        <h2><i class="bi bi-eye"></i>Aperçu</h2>
+        <p><span>Score actuel</span><strong>{{ score | number:'1.0-1' }} / 20</strong></p>
+        <p><span>Points retirés</span><strong>− {{ pointsValides ? (points | number:'1.0-1') : 0 }}</strong></p>
+        <hr />
+        <p class="nouveau"><span>Nouveau score</span><strong>{{ nouveauScore | number:'1.0-1' }} / 20</strong></p>
+        <div class="barre-prog"><span [style.width.%]="nouveauScore / 20 * 100"></span></div>
+        <p class="transition">
+          <span class="badge-niveau" [class]="'badge-niveau b-' + ancienBadge.code.toLowerCase()">{{ ancienBadge.libelle }}</span>
+          <i class="bi bi-arrow-right"></i>
+          <span class="badge-niveau" [class]="'badge-niveau b-' + nouveauBadge.code.toLowerCase()">{{ nouveauBadge.libelle }}</span>
+        </p>
+        <p class="aide"><i class="bi bi-info-circle"></i>Le prestataire verra le nouveau score dans « Mon badge ».</p>
+      </aside>
+    </div>
+  }
+</div>
+
+@if (confirmation && prestataire) {
+  <div class="fond-modal" (click)="fermer()">
+    <div class="modale" role="dialog" aria-modal="true" aria-labelledby="titre-sanction" (click)="$event.stopPropagation()">
+      <div class="modale-entete">
+        <h2 id="titre-sanction">Confirmer la sanction</h2>
+        <button type="button" class="bouton-icone" aria-label="Fermer" (click)="fermer()"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modale-corps">
+        <p>Retirer <strong>{{ points | number:'1.0-1' }} point{{ points > 1 ? 's' : '' }}</strong> à <strong>{{ prestataire.prenom }} {{ prestataire.nom }}</strong> ?</p>
+        <p class="aide">Son score passera de {{ score | number:'1.0-1' }} à {{ nouveauScore | number:'1.0-1' }} / 20 (badge {{ nouveauBadge.libelle }}).</p>
+      </div>
+      <div class="modale-pied">
+        <button type="button" class="btn btn-contour" [disabled]="enCours" (click)="fermer()">Annuler</button>
+        <button type="button" class="btn btn-rouge-plein" [disabled]="enCours" (click)="appliquer()">{{ enCours ? 'Application…' : 'Confirmer' }}</button>
+      </div>
+    </div>
+  </div>
+}

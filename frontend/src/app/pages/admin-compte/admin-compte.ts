@@ -1,4 +1,5 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Prestataire, StatutCompte } from '../../models/prestataire';
@@ -8,9 +9,11 @@ import { CarteLocalisation } from '../../shared/carte-localisation';
 import { StatutCompteTag } from '../../shared/statut-compte';
 import { ouvrirDocument } from '../../services/documents';
 import { AuthService } from '../../services/auth.service';
+import { AdminService } from '../../services/admin.service';
+import { BadgeNiveau } from '../../shared/badge';
 @Component({
   selector: 'app-admin-compte',
-  imports: [DatePipe, RouterLink, CarteLocalisation, StatutCompteTag],
+  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, CarteLocalisation, StatutCompteTag, BadgeNiveau],
   templateUrl: './admin-compte.html',
   styleUrl: './admin-compte.css',
 })
@@ -18,16 +21,23 @@ export class AdminCompte implements OnInit {
   private route = inject(ActivatedRoute);
   private service = inject(PrestataireService);
   private auth = inject(AuthService);
+  private admin = inject(AdminService);
 
   prestataire?: Prestataire;
   erreur = '';
   message = '';
   enCours = false;
 
+  // points saisis par critère (id du critère → points) et critère en cours d'enregistrement
+  saisies: Record<number, number> = {};
+  critereEnCours?: number;
+  messageCritere = '';
+  erreurCritere = '';
+
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('idPrestataire'));
     this.service.trouver(id).subscribe({
-      next: (p) => this.prestataire = p,
+      next: (p) => { this.prestataire = p; this.initialiserSaisies(p); },
       error: () => this.erreur = 'Prestataire introuvable.'
     });
   }
@@ -59,6 +69,37 @@ export class AdminCompte implements OnInit {
       error: (err) => {
         this.erreur = messageErreur(err, 'Le statut du compte n\'a pas pu être modifié.');
         this.enCours = false;
+      }
+    });
+  }
+
+  private initialiserSaisies(p: Prestataire): void {
+    for (const c of p.criteres ?? []) {
+      this.saisies[c.id] = c.points;
+    }
+  }
+
+  // Note un critère après vérification des documents ; le back recalcule le score et le badge
+  noterCritere(critereId: number, libelle: string): void {
+    if (!this.prestataire) {
+      return;
+    }
+    this.erreurCritere = '';
+    this.messageCritere = '';
+    this.critereEnCours = critereId;
+    this.admin.noterCritere(critereId, Number(this.saisies[critereId] ?? 0), this.auth.session()!.id!).subscribe({
+      next: (p) => {
+        // on garde les champs du profil déjà chargés et on met à jour score, badge et critères
+        Object.assign(this.prestataire!, {
+          score: p.score, badge: p.badge, noteMoyenne: p.noteMoyenne, penalite: p.penalite, criteres: p.criteres
+        });
+        this.initialiserSaisies(p);
+        this.critereEnCours = undefined;
+        this.messageCritere = `« ${libelle} » enregistré. Nouveau score : ${p.score} / 20.`;
+      },
+      error: (err) => {
+        this.erreurCritere = messageErreur(err, "Le critère n'a pas pu être noté.");
+        this.critereEnCours = undefined;
       }
     });
   }

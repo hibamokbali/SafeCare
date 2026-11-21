@@ -60,6 +60,13 @@
         <span class="tag tag-pet"><i class="bi bi-house-heart"></i>Pet-sitting</span>
         }
 
+        <div class="reputation">
+          <app-badge [badge]="p.badge" />
+          @if ((p.noteMoyenne ?? 0) > 0) {
+            <span class="note"><i class="bi bi-star-fill"></i>{{ p.noteMoyenne | number:'1.0-1' }}</span>
+          }
+        </div>
+
         <p class="ville"><i class="bi bi-geo-alt"></i>{{ p.ville }}</p>
         <p class="tarif">{{ p.tarifHoraire }} DT / heure</p>
 

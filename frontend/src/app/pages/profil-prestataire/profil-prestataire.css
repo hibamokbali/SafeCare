@@ -36,3 +36,9 @@
   .lateral { position: static; }
   .entete { flex-direction: column; align-items: flex-start; }
 }
+
+.reputation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.note-moyenne small { color: var(--gris); }
+.avis { padding: 14px 0; border-top: 1px solid var(--bordure); display: grid; gap: 6px; }
+.avis:first-of-type { border-top: none; padding-top: 4px; }
+.avis-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
