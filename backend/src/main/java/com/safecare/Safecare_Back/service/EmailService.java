@@ -8,11 +8,7 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
-/**
- * T13 : envoi des emails.
- * Si safecare.mail.enabled=false (ou si SMTP n'est pas configuré), l'email est
- * seulement affiché dans la console : pratique pour développer sans serveur SMTP.
- */
+// T13 : envoi des emails (si safecare.mail.enabled=false -> affiché dans la console)
 @Slf4j
 @Service
 public class EmailService {
@@ -46,7 +42,7 @@ public class EmailService {
             sender.send(message);
             log.info("Email envoyé à {}", destinataire);
         } catch (MailException e) {
-            // Un échec d'envoi ne doit pas annuler la réservation
+            // si l'email échoue, la réservation reste enregistrée
             log.error("Échec d'envoi de l'email à {} : {}", destinataire, e.getMessage());
         }
     }

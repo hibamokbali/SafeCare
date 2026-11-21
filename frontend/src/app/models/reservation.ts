@@ -1,28 +1,26 @@
-import { Prestataire } from "./prestataire";
-import { Visiteur } from "./visiteur";
+import { Prestataire } from './prestataire';
+import { Client } from './client';
 
 export type StatutReservation = 'EN_ATTENTE' | 'CONFIRMEE' | 'ANNULEE';
 
 export interface Reservation {
-// Ce que Spring renvoie
   id: number;
   dateDemande: string;
-  dateDebut: string;      // format "2026-10-24T14:00:00"
+  dateDebut: string;
   dateFin: string;
   adresse: string;
   instructions?: string;
   montant: number;
   statut: StatutReservation;
-  visiteur: Visiteur;
+  client: Client;
   prestataire: Prestataire;
 }
 
-// Ce que le formulaire envoie (pas d'id, de montant ni de statut : c'est le back qui les calcule)
+// pas d'id, de montant ni de statut : c'est le back qui les calcule
 export interface DemandeReservation {
-  visiteur: Visiteur;
+  client: Client;
   dateDebut: string;
   dateFin: string;
   adresse: string;
   instructions?: string;
 }
-

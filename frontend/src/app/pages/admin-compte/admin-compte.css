@@ -1,0 +1,12 @@
+.retour { display: inline-flex; align-items: center; margin-top: 32px; }
+h1 { margin-top: 12px; }
+.bloc { padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; }
+.decision { flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.colonnes { align-items: start; gap: 24px; }
+.texte { line-height: 1.6; white-space: pre-line; margin-top: 8px; }
+.documents { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.documents small { color: var(--gris); }
+.aucun { color: var(--gris); }
+.documents li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.documents li .btn { margin-left: auto; }
+@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } }

@@ -10,7 +10,6 @@
   <p class="sous-titre">Chargement…</p>
   } @else if (reservationCreee) {
 
-  <!-- Confirmation après l'envoi -->
   <div class="carte confirmation">
     <i class="bi bi-check-circle-fill"></i>
     <h2>Demande envoyée !</h2>
@@ -25,9 +24,20 @@
     <a routerLink="/prestataires" class="btn btn-plein">Retour aux prestataires</a>
   </div>
 
+  } @else if (auth.session()?.role !== 'CLIENT') {
+
+  <div class="carte confirmation">
+    <i class="bi bi-person-lock"></i>
+    <h2>Connectez-vous pour réserver</h2>
+    <p>Pour réserver <strong>{{ prestataire.prenom }} {{ prestataire.nom }}</strong>, connectez-vous avec votre compte client.</p>
+    <div class="actions-ligne" style="justify-content: center">
+      <a routerLink="/connexion" [queryParams]="{ retour: '/reserver/' + prestataire.id }" class="btn btn-plein">Se connecter</a>
+      <a routerLink="/inscription" class="btn btn-contour">Créer un compte</a>
+    </div>
+  </div>
+
   } @else {
   <div class="mise-en-page">
-    <!-- Formulaire -->
     <form class="carte formulaire" (ngSubmit)="envoyer()">
       <h2>Vos coordonnées</h2>
 
@@ -82,6 +92,12 @@
         </div>
       </div>
 
+      @if (creneauIndisponible) {
+      <p class="erreur">
+        Ce créneau ne correspond à aucune disponibilité du prestataire (voir le récapitulatif).
+      </p>
+      }
+
       <label for="adresse">Adresse</label>
       <input id="adresse" name="adresse" [(ngModel)]="adresse" placeholder="Rue, ville" />
 
@@ -101,7 +117,6 @@
       </p>
     </form>
 
-    <!-- Récapitulatif -->
     <aside class="carte recap">
       <h2>Récapitulatif</h2>
       <p class="nom">{{ prestataire.prenom }} {{ prestataire.nom }}</p>
@@ -118,8 +133,22 @@
       <p>Tarif : {{ prestataire.tarifHoraire }} DT / heure</p>
       <p>Durée : {{ duree > 0 ? duree + ' h' : '—' }}</p>
 
+      @if (aDesDisponibilites) {
+      <hr />
+      <p class="titre-recap">Disponibilités</p>
+      <ul class="dispos">
+        @for (j of jours; track j.valeur) {
+          @let c = creneaux(j.valeur);
+          @if (c) {
+            <li><strong>{{ j.libelle }}</strong> {{ c }}</li>
+          }
+        }
+      </ul>
+      }
+
       <hr />
       <p class="montant total">Montant : {{ montant }} DT</p>
+      <a class="lien" [routerLink]="['/prestataires', prestataire.id]">Voir le profil détaillé</a>
     </aside>
   </div>
   }

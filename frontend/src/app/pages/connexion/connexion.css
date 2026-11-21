@@ -1,0 +1,7 @@
+.boite { max-width: 460px; margin: 56px auto 0; padding: 36px 40px; text-align: center; }
+.boite form { text-align: left; }
+.boite h1 { font-size: 28px; margin: 0 0 4px; }
+.intro { color: var(--gris); margin-bottom: 20px; }
+.boite .btn { margin-top: 20px; }
+.centre { text-align: center; }
+.bas { margin-top: 20px; color: var(--gris); }

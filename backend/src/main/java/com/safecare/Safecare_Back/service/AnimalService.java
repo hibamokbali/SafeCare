@@ -4,7 +4,6 @@ import com.safecare.Safecare_Back.model.Animal;
 import com.safecare.Safecare_Back.model.Client;
 import com.safecare.Safecare_Back.repository.AnimalRepository;
 import com.safecare.Safecare_Back.repository.ClientRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,11 +12,15 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class AnimalService {
 
     private final AnimalRepository animalRepository;
     private final ClientRepository clientRepository;
+
+    public AnimalService(AnimalRepository animalRepository, ClientRepository clientRepository) {
+        this.animalRepository = animalRepository;
+        this.clientRepository = clientRepository;
+    }
 
     @Transactional(readOnly = true)
     public List<Animal> listerParClient(Long clientId) {

@@ -16,7 +16,6 @@ import java.util.List;
 @NoArgsConstructor
 public class Client extends User {
 
-    // ========== Sprint 2 ==========
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Enfant> enfants = new ArrayList<>();
 

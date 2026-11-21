@@ -1,12 +1,34 @@
+@let s = auth.session();
 <header>
   <div class="conteneur barre">
-    <a routerLink="/prestataires" class="logo">
+    <a routerLink="/" class="logo">
       <img src="logo.png" alt="Logo SafeCare">
       <span class="logo-safe">Safe</span><span class="logo-care">Care</span>
     </a>
+
     <nav>
+      <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
       <a routerLink="/prestataires" routerLinkActive="actif">Prestataires</a>
+
+      @if (s?.role === 'CLIENT') {
+        <a routerLink="/client/fiches" routerLinkActive="actif">Mes enfants / animaux</a>
+        <a routerLink="/messagerie" routerLinkActive="actif">Messagerie</a>
+      } @else if (s?.role === 'PRESTATAIRE') {
+        <a [routerLink]="['/prestataire', s!.id]">Mon espace</a>
+      } @else if (s?.role === 'ADMIN') {
+        <a routerLink="/admin">Administration</a>
+      }
     </nav>
+
+    <div class="compte">
+      @if (s) {
+        <span class="bonjour">Bonjour {{ s.prenom }}</span>
+        <button type="button" class="btn btn-contour btn-petit" (click)="deconnecter()">Déconnexion</button>
+      } @else {
+        <a routerLink="/connexion" class="btn btn-contour btn-petit">Connexion</a>
+        <a routerLink="/inscription" class="btn btn-plein btn-petit">S'inscrire</a>
+      }
+    </div>
   </div>
 </header>
 <main><router-outlet /></main>

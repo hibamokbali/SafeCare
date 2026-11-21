@@ -1,11 +1,11 @@
 package com.safecare.Safecare_Back.service;
 
 import com.safecare.Safecare_Back.model.Notification;
+import com.safecare.Safecare_Back.model.Prestataire;
 import com.safecare.Safecare_Back.model.Reservation;
 import com.safecare.Safecare_Back.model.TypeNotification;
 import com.safecare.Safecare_Back.model.User;
 import com.safecare.Safecare_Back.repository.NotificationRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,9 +13,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
-/** US-06 : notifications par email sur les événements de réservation. */
 @Service
-@RequiredArgsConstructor
 public class NotificationService {
 
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -23,7 +21,11 @@ public class NotificationService {
     private final NotificationRepository notificationRepository;
     private final EmailService emailService;
 
-    /** Nouvelle demande : on prévient le prestataire et on accuse réception au client. */
+    public NotificationService(NotificationRepository notificationRepository, EmailService emailService) {
+        this.notificationRepository = notificationRepository;
+        this.emailService = emailService;
+    }
+
     @Transactional
     public void notifierReservationCreee(Reservation r) {
         String nomClient = r.getClient().getPrenom() + " " + r.getClient().getNom();
@@ -59,14 +61,39 @@ public class NotificationService {
                         + "a été annulée.\n\nL'équipe SafeCare");
     }
 
+    @Transactional
+    public void notifierAnnulationParClient(Reservation r) {
+        String nomClient = r.getClient().getPrenom() + " " + r.getClient().getNom();
+        envoyer(r.getPrestataire(), TypeNotification.RESERVATION_ANNULEE, r,
+                "Une réservation a été annulée par le client",
+                "Bonjour " + r.getPrestataire().getPrenom() + ",\n\n"
+                        + nomClient + " a annulé sa réservation (" + resume(r) + ").\n"
+                        + "Ce créneau est de nouveau libre.\n\nL'équipe SafeCare");
+    }
+
+    @Transactional
+    public void notifierCompteApprouve(Prestataire p) {
+        envoyer(p, TypeNotification.COMPTE_APPROUVE, null,
+                "Votre compte SafeCare est validé",
+                "Bonjour " + p.getPrenom() + ",\n\n"
+                        + "Votre compte a été validé par l'administrateur. "
+                        + "Votre profil est maintenant visible par les clients.\n\nL'équipe SafeCare");
+    }
+
+    @Transactional
+    public void notifierCompteRefuse(Prestataire p) {
+        envoyer(p, TypeNotification.COMPTE_REFUSE, null,
+                "Votre compte SafeCare n'a pas été validé",
+                "Bonjour " + p.getPrenom() + ",\n\n"
+                        + "Après vérification de vos documents, votre compte n'a pas été validé. "
+                        + "Vous pouvez nous contacter pour plus d'informations.\n\nL'équipe SafeCare");
+    }
+
     @Transactional(readOnly = true)
     public List<Notification> listerPourDestinataire(Long destinataireId) {
         return notificationRepository.findByDestinataireIdOrderByDateEnvoiDesc(destinataireId);
     }
 
-    // ---------- utilitaires ----------
-
-    /** Enregistre la notification en base puis envoie l'email. */
     private void envoyer(User destinataire, TypeNotification type, Reservation r,
                          String objet, String contenu) {
         Notification n = new Notification();

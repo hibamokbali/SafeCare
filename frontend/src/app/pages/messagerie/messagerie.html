@@ -3,7 +3,7 @@
 
   @if (!modePrestataire && !monId) {
 
-  <!-- Visiteur pas encore identifié : il se présente -->
+  @if (idContacte) {
   <form class="carte identification" (ngSubmit)="identifier()">
     <i class="bi bi-chat-heart"></i>
     <h2>Présentez-vous</h2>
@@ -15,19 +15,19 @@
     <div class="deux-colonnes">
       <div>
         <label for="prenom">Prénom</label>
-        <input id="prenom" name="prenom" [(ngModel)]="visiteur.prenom" />
+        <input id="prenom" name="prenom" [(ngModel)]="client.prenom" />
       </div>
       <div>
         <label for="nom">Nom</label>
-        <input id="nom" name="nom" [(ngModel)]="visiteur.nom" />
+        <input id="nom" name="nom" [(ngModel)]="client.nom" />
       </div>
     </div>
 
     <label for="email">Email</label>
-    <input id="email" name="email" type="email" [(ngModel)]="visiteur.email" />
+    <input id="email" name="email" type="email" [(ngModel)]="client.email" />
 
     <label for="tel">Téléphone</label>
-    <input id="tel" name="telephone" type="tel" [(ngModel)]="visiteur.telephone" />
+    <input id="tel" name="telephone" type="tel" [(ngModel)]="client.telephone" />
 
     @if (erreur) {
     <p class="erreur">{{ erreur }}</p>
@@ -35,11 +35,18 @@
 
     <button type="submit" class="btn btn-plein">Continuer</button>
   </form>
+  } @else {
+  <div class="carte identification">
+    <i class="bi bi-chat-heart"></i>
+    <h2>Retrouvez vos conversations</h2>
+    <p class="sous-titre">Connectez-vous pour consulter votre messagerie.</p>
+    <a routerLink="/connexion" class="btn btn-plein">Se connecter</a>
+  </div>
+  }
 
   } @else {
 
   <div class="carte messagerie">
-    <!-- Colonne de gauche : conversations -->
     <aside class="liste">
       <h2>Conversations</h2>
 
@@ -48,7 +55,7 @@
         type="button"
         class="conv"
         [class.active]="c.id === selection?.id"
-        (click)="selection = c"
+        (click)="selection = c; erreur = ''"
       >
         <i class="bi bi-person-circle avatar"></i>
         <span class="conv-texte">
@@ -66,11 +73,9 @@
       }
     </aside>
 
-    <!-- Colonne de droite : discussion -->
     <section class="discussion">
       @if (selection || prestataireContacte) {
 
-      <!-- En-tête : la personne en face -->
       <header class="entete-conv">
         <i class="bi bi-person-circle avatar"></i>
         @if (selection) {
@@ -78,6 +83,7 @@
         } @else {
         <strong>{{ prestataireContacte?.prenom }} {{ prestataireContacte?.nom }}</strong>
         }
+        <small class="direct"><i class="bi bi-broadcast"></i>En direct</small>
         <button
           type="button"
           class="actualiser"
@@ -88,7 +94,6 @@
         </button>
       </header>
 
-      <!-- Messages (le fil reste collé en bas) -->
       <div class="fil">
         <div>
           @for (m of selection?.messages; track m.id) {
@@ -106,7 +111,6 @@
       <p class="erreur zone-erreur">{{ erreur }}</p>
       }
 
-      <!-- Zone de saisie -->
       <form class="saisie" (ngSubmit)="envoyer()">
         <input
           name="message"

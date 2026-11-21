@@ -1,16 +1,16 @@
-import { Prestataire } from "./prestataire";
-import { Visiteur } from "./visiteur";
+import { Prestataire } from './prestataire';
+import { Client } from './client';
 
 export interface Message {
-    id: number;
-    contenu: string;
-    dateEnvoi: string;
-    expediteur: { id: number };
-  }
+  id: number;
+  contenu: string;
+  dateEnvoi: string;
+  expediteur: { id: number };
+}
 
 export interface Conversation {
-    id: number;
-    visiteur: Visiteur;
-    prestataire: Prestataire;
-    messages: Message[];
+  id: number;
+  client: Client;
+  prestataire: Prestataire;
+  messages: Message[];
 }

@@ -1,10 +1,8 @@
-/* Lien retour + titre */
 .retour { display: inline-flex; align-items: center; margin-top: 32px; }
 h1 { margin-top: 12px; margin-bottom: 32px; }
 h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
 h2.section { margin-top: 32px; }
 
-/* Formulaire à gauche, récapitulatif à droite */
 .mise-en-page {
   display: grid;
   grid-template-columns: 1fr 360px;
@@ -12,14 +10,12 @@ h2.section { margin-top: 32px; }
   align-items: start;
 }
 
-/* Formulaire */
 .formulaire { padding: 32px; }
 .deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 textarea { resize: vertical; }
 .envoyer { width: 100%; margin-top: 24px; height: 48px; }
 .aide { color: var(--gris); font-size: 14px; margin-top: 10px; }
 
-/* Récapitulatif : reste visible quand on fait défiler la page */
 .recap {
   padding: 28px;
   position: sticky;
@@ -34,7 +30,6 @@ textarea { resize: vertical; }
 .recap hr { width: 100%; border: none; border-top: 1px solid var(--bordure); margin: 8px 0; }
 .recap .total { font-size: 18px; }
 
-/* Message de confirmation */
 .confirmation {
   max-width: 560px;
   margin: 0 auto;
@@ -49,8 +44,11 @@ textarea { resize: vertical; }
 .confirmation .bi { font-size: 56px; color: var(--vert); margin: 0; }
 .confirmation .btn { display: inline-flex; align-items: center; margin-top: 12px; }
 
-/* Petit écran : une seule colonne */
 @media (max-width: 900px) {
   .mise-en-page { grid-template-columns: 1fr; }
   .recap { position: static; }
 }
+
+.titre-recap { font-weight: 600; }
+.dispos { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--gris); }
+.dispos strong { color: var(--texte); display: inline-block; min-width: 80px; }

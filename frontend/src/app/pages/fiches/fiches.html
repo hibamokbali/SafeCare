@@ -1,0 +1,114 @@
+<div class="conteneur">
+  <h1>Mes enfants et mes animaux</h1>
+  <p class="sous-titre">Le prestataire connaîtra ainsi leurs besoins avant la garde.</p>
+
+  <div class="deux-blocs">
+
+    <section>
+      <h2><i class="bi bi-person-arms-up"></i>Enfants</h2>
+
+      <div class="liste">
+        @for (e of enfants; track e.id) {
+          <article class="carte fiche">
+            <div>
+              <h3>{{ e.prenom }}</h3>
+              <p class="detail">{{ e.age }} an{{ e.age > 1 ? 's' : '' }}</p>
+              @if (e.besoinsParticuliers) {
+                <p class="besoins">{{ e.besoinsParticuliers }}</p>
+              }
+            </div>
+            <div class="actions-ligne">
+              <button type="button" class="btn btn-contour btn-petit" (click)="modifierEnfant(e)">Modifier</button>
+              <button type="button" class="btn btn-rouge btn-petit" (click)="supprimerEnfant(e)">Supprimer</button>
+            </div>
+          </article>
+        } @empty {
+          @if (!chargement) {
+            <p class="vide-texte">Aucun enfant renseigné.</p>
+          }
+        }
+      </div>
+
+      <form class="carte formulaire" (ngSubmit)="enregistrerEnfant()">
+        <h3>{{ enfant.id ? 'Modifier la fiche' : 'Ajouter un enfant' }}</h3>
+        <div class="deux-colonnes">
+          <div>
+            <label for="e-prenom">Prénom</label>
+            <input id="e-prenom" name="prenom" [(ngModel)]="enfant.prenom" />
+          </div>
+          <div>
+            <label for="e-age">Âge</label>
+            <input id="e-age" name="age" type="number" min="0" [(ngModel)]="enfant.age" />
+          </div>
+        </div>
+        <label for="e-besoins">Besoins particuliers (allergies, habitudes…)</label>
+        <textarea id="e-besoins" name="besoins" rows="3" [(ngModel)]="enfant.besoinsParticuliers"></textarea>
+
+        @if (erreurEnfant) {
+          <p class="erreur">{{ erreurEnfant }}</p>
+        }
+        <div class="boutons-form">
+          <button type="submit" class="btn btn-plein">{{ enfant.id ? 'Enregistrer' : 'Ajouter' }}</button>
+          @if (enfant.id) {
+            <button type="button" class="btn btn-contour" (click)="annulerEnfant()">Annuler</button>
+          }
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2><i class="bi bi-house-heart"></i>Animaux</h2>
+
+      <div class="liste">
+        @for (a of animaux; track a.id) {
+          <article class="carte fiche">
+            <div>
+              <h3>{{ a.nom }}</h3>
+              <p class="detail">{{ a.espece }} · {{ a.age }} an{{ a.age > 1 ? 's' : '' }}</p>
+              @if (a.besoinsParticuliers) {
+                <p class="besoins">{{ a.besoinsParticuliers }}</p>
+              }
+            </div>
+            <div class="actions-ligne">
+              <button type="button" class="btn btn-contour btn-petit" (click)="modifierAnimal(a)">Modifier</button>
+              <button type="button" class="btn btn-rouge btn-petit" (click)="supprimerAnimal(a)">Supprimer</button>
+            </div>
+          </article>
+        } @empty {
+          @if (!chargement) {
+            <p class="vide-texte">Aucun animal renseigné.</p>
+          }
+        }
+      </div>
+
+      <form class="carte formulaire" (ngSubmit)="enregistrerAnimal()">
+        <h3>{{ animal.id ? 'Modifier la fiche' : 'Ajouter un animal' }}</h3>
+        <div class="deux-colonnes">
+          <div>
+            <label for="a-nom">Nom</label>
+            <input id="a-nom" name="nom" [(ngModel)]="animal.nom" />
+          </div>
+          <div>
+            <label for="a-espece">Espèce</label>
+            <input id="a-espece" name="espece" [(ngModel)]="animal.espece" placeholder="Chien, chat…" />
+          </div>
+        </div>
+        <label for="a-age">Âge</label>
+        <input id="a-age" name="age" type="number" min="0" [(ngModel)]="animal.age" />
+        <label for="a-besoins">Besoins particuliers (alimentation, traitement…)</label>
+        <textarea id="a-besoins" name="besoins" rows="3" [(ngModel)]="animal.besoinsParticuliers"></textarea>
+
+        @if (erreurAnimal) {
+          <p class="erreur">{{ erreurAnimal }}</p>
+        }
+        <div class="boutons-form">
+          <button type="submit" class="btn btn-plein">{{ animal.id ? 'Enregistrer' : 'Ajouter' }}</button>
+          @if (animal.id) {
+            <button type="button" class="btn btn-contour" (click)="annulerAnimal()">Annuler</button>
+          }
+        </div>
+      </form>
+    </section>
+
+  </div>
+</div>

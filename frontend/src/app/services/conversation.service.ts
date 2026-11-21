@@ -1,18 +1,15 @@
 import { inject, Injectable } from '@angular/core';
 import { Conversation, Message } from '../models/conversation';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class ConversationService {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/conversations`;
 
-  // US-04 : 1er message → trouve ou crée la conversation
-  // Le back attend des @RequestParam : on envoie les données dans l'URL, pas dans le corps
+  // le back attend des @RequestParam : les données vont dans l'URL
   demarrer(expediteurId: number, destinataireId: number, message: string): Observable<Conversation> {
     return this.http.post<Conversation>(this.url, null,
       { params: { expediteurId, destinataireId, message } });
@@ -31,8 +28,7 @@ export class ConversationService {
     return this.http.get<Conversation[]>(this.url, { params: { prestataireId } });
   }
 
-  listerParVisiteur(visiteurId: number): Observable<Conversation[]> {
-    return this.http.get<Conversation[]>(this.url, { params: { visiteurId } });
+  listerParClient(clientId: number): Observable<Conversation[]> {
+    return this.http.get<Conversation[]>(this.url, { params: { clientId } });
   }
-  
 }

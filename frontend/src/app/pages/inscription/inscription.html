@@ -1,0 +1,63 @@
+<div class="conteneur">
+  <form class="carte boite" (ngSubmit)="inscrire()">
+    <h1>Créer un compte</h1>
+    <p class="intro">Remplissez le formulaire pour vous inscrire</p>
+
+    <p class="label">Je suis :</p>
+    <div class="choix">
+      <label class="case"><input type="radio" name="profil" value="CLIENT" [(ngModel)]="profil" />Client</label>
+      <label class="case"><input type="radio" name="profil" value="PRESTATAIRE" [(ngModel)]="profil" />Prestataire</label>
+    </div>
+
+    <div class="deux-colonnes">
+      <div>
+        <label for="nom">Nom</label>
+        <input id="nom" name="nom" [(ngModel)]="nom" placeholder="Nom" />
+      </div>
+      <div>
+        <label for="prenom">Prénom</label>
+        <input id="prenom" name="prenom" [(ngModel)]="prenom" placeholder="Prénom" />
+      </div>
+    </div>
+    <div class="deux-colonnes">
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" placeholder="exemple@mail.com" />
+      </div>
+      <div>
+        <label for="tel">Téléphone</label>
+        <input id="tel" name="telephone" type="tel" [(ngModel)]="telephone" placeholder="+216 …" />
+      </div>
+    </div>
+    <div class="deux-colonnes">
+      <div>
+        <label for="mdp">Mot de passe</label>
+        <input id="mdp" name="motDePasse" type="password" [(ngModel)]="motDePasse" autocomplete="new-password" />
+      </div>
+      <div>
+        <label for="mdp2">Confirmer le mot de passe</label>
+        <input id="mdp2" name="confirmation" type="password" [(ngModel)]="confirmation" autocomplete="new-password" />
+      </div>
+    </div>
+
+    @if (profil === 'PRESTATAIRE') {
+      <div class="cadre-prestataire">
+        <div class="choix">
+          <strong>Si Prestataire :</strong>
+          <label class="case"><input type="radio" name="service" value="BABYSITTING" [(ngModel)]="service" />Babysitter</label>
+          <label class="case"><input type="radio" name="service" value="PETSITTING" [(ngModel)]="service" />Pet-sitter</label>
+        </div>
+        <p class="aide">Votre profil et vos documents seront à compléter depuis votre espace.</p>
+      </div>
+    }
+
+    @if (erreur) {
+      <p class="erreur">{{ erreur }}</p>
+    }
+
+    <button type="submit" class="btn btn-plein pleine-largeur" [disabled]="enCours">
+      {{ enCours ? 'Inscription…' : "S'inscrire" }}
+    </button>
+    <p class="bas">Déjà un compte ? <a class="lien" routerLink="/connexion">Se connecter</a></p>
+  </form>
+</div>

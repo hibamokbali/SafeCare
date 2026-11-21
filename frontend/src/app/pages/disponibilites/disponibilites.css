@@ -1,0 +1,15 @@
+.mise-en-page { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+.semaine { padding: 8px 28px; }
+.jour { display: flex; gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--bordure); }
+.jour:last-child { border-bottom: none; }
+.jour strong { min-width: 100px; }
+.creneaux { display: flex; flex-wrap: wrap; gap: 8px; }
+.creneau { display: inline-flex; align-items: center; gap: 8px; background: var(--vert-clair); color: var(--vert);
+           padding: 4px 6px 4px 14px; border-radius: 999px; font-weight: 500; }
+.retirer { border: none; background: none; color: var(--vert); cursor: pointer; width: 24px; height: 24px; border-radius: 50%; }
+.retirer:hover { background: #fff; color: var(--rouge); }
+.retirer .bi { margin: 0; font-size: 12px; }
+.aucun { color: var(--gris); }
+.formulaire { padding: 24px; }
+h2 { margin-bottom: 4px; }
+@media (max-width: 900px) { .mise-en-page { grid-template-columns: 1fr; } }

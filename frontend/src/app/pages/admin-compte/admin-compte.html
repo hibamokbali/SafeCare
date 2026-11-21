@@ -1,0 +1,80 @@
+<div class="conteneur page-moyenne">
+  <a routerLink="/admin/prestataires" class="lien retour"><i class="bi bi-arrow-left"></i>Retour à la liste</a>
+
+  @if (erreur && !prestataire) {
+    <p class="erreur">{{ erreur }}</p>
+  } @else if (!prestataire) {
+    <p class="sous-titre">Chargement…</p>
+  } @else {
+
+    <div class="entete-page">
+      <h1>{{ prestataire.prenom }} {{ prestataire.nom }}</h1>
+      <app-statut-compte [statut]="prestataire.statutCompte" />
+    </div>
+
+    @if (message) {
+      <div class="bandeau bandeau-ok"><i class="bi bi-check-circle"></i><span>{{ message }}</span></div>
+    }
+    @if (erreur) {
+      <p class="erreur">{{ erreur }}</p>
+    }
+
+    <section class="carte bloc decision">
+      <div>
+        <h2>Validation du compte</h2>
+        <p class="aide">Vérifiez les informations et les documents ci-dessous avant de décider.</p>
+      </div>
+      <div class="actions-ligne">
+        <button type="button" class="btn btn-vert" [disabled]="enCours || prestataire.statutCompte === 'APPROUVE'" (click)="decider('APPROUVE')">
+          <i class="bi bi-check-lg"></i>Approuver
+        </button>
+        <button type="button" class="btn btn-rouge" [disabled]="enCours || prestataire.statutCompte === 'REFUSE'" (click)="decider('REFUSE')">
+          <i class="bi bi-x-lg"></i>Refuser
+        </button>
+      </div>
+    </section>
+
+    <div class="deux-colonnes colonnes">
+      <section class="carte bloc">
+        <h2>Informations</h2>
+        <p><strong>Type :</strong> {{ prestataire.type === 'BABYSITTING' ? 'Baby-sitter' : 'Pet-sitter' }}</p>
+        <p><strong>Email :</strong> {{ prestataire.email }}</p>
+        <p><strong>Téléphone :</strong> {{ prestataire.telephone || '—' }}</p>
+        <p><strong>Ville :</strong> {{ prestataire.ville }}</p>
+        <p><strong>Tarif :</strong> {{ prestataire.tarifHoraire }} DT / heure</p>
+        @if (prestataire.type === 'BABYSITTING') {
+          <p><strong>Enfants maximum :</strong> {{ prestataire.nbEnfantsMax }}</p>
+          <p><strong>Premiers secours :</strong> {{ prestataire.premiersSecours ? 'Oui' : 'Non' }}</p>
+        } @else {
+          <p><strong>Animaux acceptés :</strong> {{ prestataire.typesAnimaux }}</p>
+          <p><strong>Jardin :</strong> {{ prestataire.possedeJardin ? 'Oui' : 'Non' }}</p>
+        }
+        @if (prestataire.description) {
+          <p class="texte">{{ prestataire.description }}</p>
+        }
+      </section>
+
+      <section class="carte bloc">
+        <h2>Documents justificatifs</h2>
+        <ul class="documents">
+          @for (d of prestataire.documents; track d.id) {
+            <li>
+              <i class="bi bi-file-earmark-text"></i>
+              <span>{{ d.nomFichier }}
+                @if (d.dateDepot) { <small>— déposé le {{ d.dateDepot | date: 'dd/MM/yyyy HH:mm' }}</small> }
+              </span>
+              <button type="button" class="btn btn-vert btn-petit" (click)="ouvrir(d.id, d.nomFichier)">
+                <i class="bi bi-eye"></i>Ouvrir
+              </button>
+            </li>
+          } @empty {
+            <li class="aucun">Aucun document déposé.</li>
+          }
+        </ul>
+
+        <h2 class="titre-section">Localisation</h2>
+        <app-carte [latitude]="prestataire.latitude" [longitude]="prestataire.longitude" />
+      </section>
+    </div>
+  }
+</div>

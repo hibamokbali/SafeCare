@@ -3,7 +3,6 @@ package com.safecare.Safecare_Back.controller;
 import com.safecare.Safecare_Back.model.Enfant;
 import com.safecare.Safecare_Back.service.EnfantService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,10 +10,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@RequiredArgsConstructor
 public class EnfantController {
 
     private final EnfantService service;
+
+    public EnfantController(EnfantService service) {
+        this.service = service;
+    }
 
     @GetMapping("/clients/{clientId}/enfants")
     public List<Enfant> lister(@PathVariable Long clientId) {
