@@ -17,8 +17,14 @@ export class ReservationService {
     return this.http.get<Reservation[]>(this.url, { params: { prestataireId } });
   }
 
-  listerParClient(clientEmail: string): Observable<Reservation[]> {
-    return this.http.get<Reservation[]>(this.url, { params: { clientEmail } });
+  // US-18 : historique du client connecté
+  listerParClient(clientId: number): Observable<Reservation[]> {
+    return this.http.get<Reservation[]>(this.url, { params: { clientId } });
+  }
+
+  // US-17 : le back refuse (409) si la réservation est confirmée et commence dans moins de 12 h
+  annulerParClient(id: number, clientId: number): Observable<Reservation> {
+    return this.http.put<Reservation>(`${this.url}/${id}/annuler-par-client`, {}, { params: { clientId } });
   }
 
   // Le back vérifie que la réservation appartient bien au prestataire connecté

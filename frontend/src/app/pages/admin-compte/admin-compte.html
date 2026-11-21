@@ -76,5 +76,49 @@
         <app-carte [latitude]="prestataire.latitude" [longitude]="prestataire.longitude" />
       </section>
     </div>
+
+    <section class="carte bloc score-admin">
+      <div class="score-entete">
+        <div>
+          <h2>Score et critères</h2>
+          <p class="aide">Après avoir vérifié les documents, attribuez les points de chaque critère.</p>
+        </div>
+        <div class="score-resume">
+          <span class="grand">{{ prestataire.score ?? 0 | number:'1.0-1' }} <small>/ 20</small></span>
+          <app-badge [badge]="prestataire.badge" />
+          <a class="btn btn-rouge btn-petit" [routerLink]="['/admin/prestataires', prestataire.id, 'sanction']">
+            <i class="bi bi-exclamation-triangle"></i>Sanctionner
+          </a>
+        </div>
+      </div>
+
+      @if (messageCritere) {
+        <div class="bandeau bandeau-ok"><i class="bi bi-check-circle"></i><span>{{ messageCritere }}</span></div>
+      }
+      @if (erreurCritere) {
+        <p class="erreur">{{ erreurCritere }}</p>
+      }
+
+      <div class="criteres">
+        @for (c of prestataire.criteres; track c.id) {
+          <div class="critere">
+            <label [for]="'critere-' + c.id">{{ c.libelle }} <small class="aide">(max {{ c.pointsMax }})</small></label>
+            <div class="critere-saisie">
+              <input type="number" [id]="'critere-' + c.id" [name]="'critere-' + c.id" min="0" [max]="c.pointsMax" step="0.5"
+                     [(ngModel)]="saisies[c.id]" />
+              <button type="button" class="btn btn-vert btn-petit" [disabled]="critereEnCours === c.id" (click)="noterCritere(c.id, c.libelle)">
+                {{ critereEnCours === c.id ? '…' : 'Enregistrer' }}
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <p class="aide">Aucun critère n'est encore disponible pour ce prestataire.</p>
+        }
+      </div>
+      <p class="aide">
+        Bonus des avis : {{ prestataire.noteMoyenne ? (prestataire.noteMoyenne | number:'1.0-1') + ' / 5 de moyenne' : "pas encore d'avis" }}
+        · Pénalité : {{ prestataire.penalite ?? 0 | number:'1.0-1' }} pt
+      </p>
+    </section>
   }
 </div>

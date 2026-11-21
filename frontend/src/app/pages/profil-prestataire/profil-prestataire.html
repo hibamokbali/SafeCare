@@ -30,6 +30,15 @@
             } @else {
               <span class="tag tag-pet"><i class="bi bi-house-heart"></i>Pet-sitting</span>
             }
+            <div class="reputation">
+              <app-badge [badge]="prestataire.badge" />
+              @if ((prestataire.noteMoyenne ?? 0) > 0) {
+                <span class="note-moyenne"><app-etoiles [note]="prestataire.noteMoyenne ?? 0" /> <strong>{{ prestataire.noteMoyenne | number:'1.0-1' }}</strong>/5
+                  <small>({{ avis.length }} avis)</small></span>
+              } @else {
+                <span class="aide">Pas encore d'avis</span>
+              }
+            </div>
             <p class="ville"><i class="bi bi-geo-alt"></i>{{ prestataire.ville }}</p>
             <p class="tarif">{{ prestataire.tarifHoraire }} DT / heure</p>
           </div>
@@ -54,6 +63,25 @@
               </li>
             }
           </ul>
+        </section>
+
+        <section class="carte bloc">
+          <h2>Avis des parents @if (avis.length > 0) { <small class="aide">({{ avis.length }})</small> }</h2>
+          @for (a of avis; track a.id) {
+            <article class="avis">
+              <div class="avis-tete">
+                <app-etoiles [note]="a.note" />
+                <small class="aide">{{ a.dateEvaluation | date:'d MMMM y' }}</small>
+              </div>
+              @if (a.commentaire) {
+                <p class="texte">« {{ a.commentaire }} »</p>
+              } @else {
+                <p class="aide">Pas de commentaire.</p>
+              }
+            </article>
+          } @empty {
+            <p class="aide">{{ avisCharges ? "Ce prestataire n'a pas encore reçu d'avis." : 'Chargement…' }}</p>
+          }
         </section>
 
         <section class="carte bloc">

@@ -16,6 +16,11 @@ import { MonProfil } from './pages/mon-profil/mon-profil';
 import { AdminPrestataires } from './pages/admin-prestataires/admin-prestataires';
 import { AdminCompte } from './pages/admin-compte/admin-compte';
 import { Accueil } from './pages/accueil/accueil';
+import { MesReservations } from './pages/mes-reservations/mes-reservations';
+import { Activite } from './pages/activite/activite';
+import { MonBadge } from './pages/mon-badge/mon-badge';
+import { AdminSanction } from './pages/admin-sanction/admin-sanction';
+import { AdminStatistiques } from './pages/admin-statistiques/admin-statistiques';
 
 export const routes: Routes = [
   // Cadre visiteur / client
@@ -32,7 +37,8 @@ export const routes: Routes = [
       { path: 'inscription', component: Inscription },
       { path: 'inscription/client', redirectTo: 'inscription' },
       { path: 'inscription/prestataire', redirectTo: () => '/inscription?type=prestataire' },
-      { path: 'client/fiches', component: Fiches, canActivate: [roleGuard('CLIENT')] }
+      { path: 'client/fiches', component: Fiches, canActivate: [roleGuard('CLIENT')] },
+      { path: 'client/reservations', component: MesReservations, canActivate: [roleGuard('CLIENT')] }
     ]
   },
   // Cadre prestataire (connexion obligatoire)
@@ -41,6 +47,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'demandes', pathMatch: 'full' },
       { path: 'demandes', component: Demandes },
+      { path: 'activite', component: Activite },
+      { path: 'badge', component: MonBadge },
       { path: 'disponibilites', component: Disponibilites },
       { path: 'messagerie', component: Messagerie },
       { path: 'profil', component: MonProfil }
@@ -52,7 +60,9 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'prestataires', pathMatch: 'full' },
       { path: 'prestataires', component: AdminPrestataires },
-      { path: 'prestataires/:idPrestataire', component: AdminCompte }
+      { path: 'prestataires/:idPrestataire', component: AdminCompte },
+      { path: 'prestataires/:idPrestataire/sanction', component: AdminSanction },
+      { path: 'statistiques', component: AdminStatistiques }
     ]
   },
   // Toute autre adresse → page d'accueil

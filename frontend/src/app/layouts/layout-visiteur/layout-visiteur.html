@@ -11,6 +11,7 @@
       <a routerLink="/prestataires" routerLinkActive="actif">Prestataires</a>
 
       @if (s?.role === 'CLIENT') {
+        <a routerLink="/client/reservations" routerLinkActive="actif">Mes réservations</a>
         <a routerLink="/client/fiches" routerLinkActive="actif">Mes enfants / animaux</a>
         <a routerLink="/messagerie" routerLinkActive="actif">Messagerie</a>
       } @else if (s?.role === 'PRESTATAIRE') {

@@ -1,0 +1,35 @@
+.score { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; padding: 28px 32px; }
+.medaille { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; font-size: 48px; border: 2px solid transparent; }
+.medaille .bi { margin: 0; }
+.surtitre-score { color: var(--gris); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.grand-score { margin: 2px 0 8px; }
+.grand-score strong { font-size: 56px; font-weight: 800; line-height: 1; }
+.grand-score span { font-size: 24px; color: var(--gris); }
+.piste { position: relative; margin: 22px 0 28px; max-width: 520px; }
+.repere { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--gris); opacity: .5; font-style: normal; }
+.repere small { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); color: var(--gris); font-size: 12px; }
+.manque { color: var(--texte); background: var(--fond); border: 1px dashed var(--bordure); border-radius: 12px; padding: 10px 14px; max-width: 520px; }
+.resume { display: grid; gap: 16px; min-width: 190px; }
+.resume dt { color: var(--gris); font-size: 14px; margin-bottom: 2px; }
+.resume dd { font-weight: 600; }
+
+.titre-section { margin: 36px 0 16px; }
+.echelle { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.niveau { position: relative; padding: 22px 12px 16px; text-align: center; display: grid; gap: 4px; justify-items: center; opacity: .7; }
+.niveau > .bi { font-size: 28px; margin: 0; color: var(--gris); }
+.niveau small { color: var(--gris); }
+.niveau.atteint { opacity: 1; }
+.niveau.courant { opacity: 1; background: var(--vert); color: #fff; }
+.niveau.courant > .bi, .niveau.courant small { color: #fff; }
+.etiquette { position: absolute; top: -10px; background: var(--corail); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+
+.detail-score .col-prog { width: 28%; }
+.detail-score tr.ameliorer td:first-child { border-left: 4px solid var(--corail); }
+.detail-score tfoot td { background: var(--fond); font-weight: 700; border-bottom: none; }
+.detail-score tr.penalite td { color: var(--rouge); }
+.astuce { margin-top: 14px; }
+
+@media (max-width: 900px) {
+  .score { grid-template-columns: 1fr; justify-items: start; }
+  .echelle { grid-template-columns: repeat(2, 1fr); }
+}

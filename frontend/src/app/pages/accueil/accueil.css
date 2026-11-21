@@ -135,7 +135,13 @@ h3 { font-size: 20px; margin-bottom: 8px; }
 .pied a:hover { color: var(--vert); }
 .pied-bas { border-top: 1px solid var(--bordure); margin-top: 32px; padding-top: 20px; padding-bottom: 24px; color: var(--gris); font-size: 14px; }
 
+.avis-parents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.avis-carte { padding: 28px; display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.avis-carte blockquote { line-height: 1.6; flex: 1; }
+.avis-carte figcaption { color: var(--gris); font-size: 14px; }
+
 @media (max-width: 960px) {
+  .avis-parents { grid-template-columns: 1fr; }
   .hero-grille, .services, .etapes, .une, .pied-grille { grid-template-columns: 1fr; }
   .hero h1 { font-size: 38px; }
   .hero-visuel { display: none; }

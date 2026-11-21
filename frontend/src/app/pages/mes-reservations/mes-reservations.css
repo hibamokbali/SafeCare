@@ -1,0 +1,5 @@
+.deja-evalue { display: inline-flex; align-items: center; gap: 8px; color: var(--gris); font-size: 14px; }
+.btn-rouge-plein { background: var(--rouge); color: #fff; border: none; }
+.alerte { margin: 16px 0 0; }
+.compteur-car { text-align: right; }
+textarea { resize: vertical; }

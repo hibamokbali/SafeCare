@@ -1,0 +1,153 @@
+<div class="conteneur">
+  <div class="entete-page">
+    <div>
+      <h1>Mes réservations</h1>
+      <p class="sous-titre">Consultez et gérez vos gardes d'enfants et d'animaux.</p>
+    </div>
+    <a routerLink="/prestataires" class="btn btn-plein"><i class="bi bi-plus-lg"></i>Nouvelle réservation</a>
+  </div>
+
+  @if (notification) {
+    <div class="toast" role="status"><strong>{{ notifTitre }}</strong><span>{{ notifDetail }}</span></div>
+  }
+
+  @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
+  }
+
+  @if (chargement) {
+    <p class="sous-titre">Chargement…</p>
+  } @else {
+    <div class="onglets-soulignes" role="tablist">
+      <button type="button" role="tab" [class.actif]="onglet === 'avenir'" [attr.aria-selected]="onglet === 'avenir'" (click)="choisirOnglet('avenir')">
+        <i class="bi bi-calendar3"></i>À venir<span class="compteur-onglet">{{ avenir.length }}</span>
+      </button>
+      <button type="button" role="tab" [class.actif]="onglet === 'passees'" [attr.aria-selected]="onglet === 'passees'" (click)="choisirOnglet('passees')">
+        <i class="bi bi-clock-history"></i>Passées<span class="compteur-onglet">{{ passees.length }}</span>
+      </button>
+    </div>
+
+    <div class="onglets" aria-label="Filtrer par statut">
+      @for (f of filtres; track f.valeur) {
+        <button type="button" class="onglet" [class.actif]="filtre === f.valeur" (click)="filtre = f.valeur">{{ f.libelle }}</button>
+      }
+    </div>
+
+    <div class="carte tableau-conteneur">
+      <table class="tableau">
+        <thead>
+          <tr><th>Prestataire</th><th>Service</th><th>Date</th><th>Horaire</th><th>Montant</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          @for (r of affichees; track r.id) {
+            <tr>
+              <td><a class="lien" [routerLink]="['/prestataires', r.prestataire.id]">{{ r.prestataire.prenom }} {{ r.prestataire.nom }}</a></td>
+              <td>
+                @if (r.prestataire.type === 'BABYSITTING') {
+                  <span class="tag tag-baby">Babysitting</span>
+                } @else {
+                  <span class="tag tag-pet">Pet-sitting</span>
+                }
+              </td>
+              <td>{{ r.dateDebut | date:'dd/MM/yyyy' }}</td>
+              <td>{{ r.dateDebut | date:'HH:mm' }} – {{ r.dateFin | date:'HH:mm' }}</td>
+              <td class="montant">{{ r.montant }} DT</td>
+              <td><app-statut-reservation [reservation]="r" /></td>
+              <td>
+                <div class="actions-ligne">
+                  @if (peutAnnuler(r)) {
+                    <button type="button" class="btn btn-rouge btn-petit" (click)="ouvrirAnnulation(r)">
+                      <i class="bi bi-x-circle"></i>Annuler
+                    </button>
+                  }
+                  @if (peutEvaluer(r)) {
+                    <button type="button" class="btn btn-plein btn-petit" (click)="ouvrirEvaluation(r)">
+                      <i class="bi bi-star"></i>Évaluer
+                    </button>
+                  }
+                  @if (avis(r); as a) {
+                    <span class="deja-evalue"><app-etoiles [note]="a.note" /> Évaluée</span>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="aide">
+              @if (reservations.length === 0) { Vous n'avez encore aucune réservation. } @else { Aucune réservation dans cette sélection. }
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<!-- Annuler une réservation -->
+@if (aAnnuler; as r) {
+  <div class="fond-modal" (click)="fermer()">
+    <div class="modale" role="dialog" aria-modal="true" aria-labelledby="titre-annuler" (click)="$event.stopPropagation()">
+      <div class="modale-entete">
+        <h2 id="titre-annuler">Annuler cette réservation ?</h2>
+        <button type="button" class="bouton-icone" aria-label="Fermer" (click)="fermer()"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modale-corps">
+        <div class="recap">
+          <p><span>Prestataire</span><strong>{{ r.prestataire.prenom }} {{ r.prestataire.nom }}</strong></p>
+          <p><span>Date</span><strong>{{ r.dateDebut | date:'EEEE d MMMM y' }}</strong></p>
+          <p><span>Heures</span><strong>{{ r.dateDebut | date:'HH:mm' }} – {{ r.dateFin | date:'HH:mm' }} ({{ duree(r) }})</strong></p>
+          <p><span>Montant</span><strong>{{ r.montant }} DT</strong></p>
+        </div>
+        @if (erreurAnnulation) {
+          <div class="bandeau bandeau-refuse alerte"><i class="bi bi-exclamation-triangle"></i><span>{{ erreurAnnulation }}</span></div>
+        } @else {
+          <p class="aide"><i class="bi bi-envelope"></i>Le prestataire sera informé par email.</p>
+        }
+      </div>
+      <div class="modale-pied">
+        <button type="button" class="btn btn-contour" [disabled]="annulationEnCours" (click)="fermer()"><i class="bi bi-arrow-left"></i>Retour</button>
+        <button type="button" class="btn btn-rouge-plein" [disabled]="annulationEnCours" (click)="confirmerAnnulation()">
+          <i class="bi bi-x-circle"></i>{{ annulationEnCours ? 'Annulation…' : "Confirmer l'annulation" }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Évaluer un prestataire -->
+@if (aEvaluer; as r) {
+  <div class="fond-modal" (click)="fermer()">
+    <div class="modale" role="dialog" aria-modal="true" aria-labelledby="titre-eval" (click)="$event.stopPropagation()">
+      <div class="modale-entete">
+        <h2 id="titre-eval">Évaluer une prestation</h2>
+        <button type="button" class="bouton-icone" aria-label="Fermer" (click)="fermer()"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <form (ngSubmit)="envoyerEvaluation()">
+        <div class="modale-corps">
+          <div class="recap">
+            <p><strong>{{ r.prestataire.prenom }} {{ r.prestataire.nom }}</strong><strong class="montant">{{ r.montant }} DT</strong></p>
+            <p><span>Prestation du {{ r.dateDebut | date:'dd/MM/yyyy' }} · {{ r.dateDebut | date:'HH:mm' }} – {{ r.dateFin | date:'HH:mm' }}</span></p>
+          </div>
+
+          <label>Votre note *</label>
+          <app-etoiles [note]="note" [modifiable]="true" (choisir)="note = $event; erreurEvaluation = ''" />
+          <p class="aide">Cliquez pour noter de 1 à 5.</p>
+
+          <label for="commentaire">Votre commentaire</label>
+          <textarea id="commentaire" name="commentaire" rows="4" [maxlength]="maxCommentaire" [(ngModel)]="commentaire"
+                    placeholder="Partagez votre expérience avec ce prestataire (ponctualité, attention, communication…)"></textarea>
+          <p class="aide compteur-car">{{ commentaire.length }} / {{ maxCommentaire }}</p>
+
+          @if (erreurEvaluation) {
+            <p class="erreur"><i class="bi bi-exclamation-triangle"></i>{{ erreurEvaluation }}</p>
+          }
+        </div>
+        <div class="modale-pied">
+          <button type="button" class="btn btn-contour" [disabled]="evaluationEnCours" (click)="fermer()">Annuler</button>
+          <button type="submit" class="btn btn-plein" [disabled]="evaluationEnCours">
+            <i class="bi bi-send"></i>{{ evaluationEnCours ? 'Envoi…' : "Envoyer l'évaluation" }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

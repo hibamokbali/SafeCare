@@ -1,0 +1,81 @@
+<div class="conteneur">
+  <h1>Mon activité</h1>
+  <p class="sous-titre">Suivez vos réservations, vos gains et les évaluations reçues.</p>
+
+  @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
+  }
+
+  <div class="cartes-chiffres">
+    <div class="carte carte-chiffre">
+      <small>Réservations ce mois</small>
+      <strong>{{ nbCeMois }}</strong>
+      <span class="detail">hors réservations annulées</span>
+    </div>
+    <div class="carte carte-chiffre">
+      <small>Gains du mois</small>
+      <strong>{{ gainsCeMois | number:'1.0-2' }} DT</strong>
+      <span class="detail">prestations terminées</span>
+    </div>
+    <div class="carte carte-chiffre">
+      <small>Mon badge</small>
+      <strong>
+        @if (prestataire) { <app-badge [badge]="prestataire.badge" /> } @else { — }
+      </strong>
+      <a class="lien detail" routerLink="../badge">Voir mon score</a>
+    </div>
+  </div>
+
+  @if (chargement) {
+    <p class="sous-titre">Chargement…</p>
+  } @else {
+    <div class="onglets-soulignes" role="tablist">
+      <button type="button" role="tab" [class.actif]="onglet === 'avenir'" (click)="choisirOnglet('avenir')">
+        À venir<span class="compteur-onglet">{{ avenir.length }}</span>
+      </button>
+      <button type="button" role="tab" [class.actif]="onglet === 'passees'" (click)="choisirOnglet('passees')">
+        Passées<span class="compteur-onglet">{{ passees.length }}</span>
+      </button>
+    </div>
+
+    <div class="onglets" aria-label="Filtrer par statut">
+      @for (f of filtres; track f.valeur) {
+        <button type="button" class="onglet" [class.actif]="filtre === f.valeur" (click)="filtre = f.valeur">{{ f.libelle }}</button>
+      }
+    </div>
+
+    <div class="carte tableau-conteneur">
+      <table class="tableau">
+        <thead>
+          <tr><th>Client</th><th>Date</th><th>Horaire</th><th>Adresse</th><th>Montant</th><th>Statut</th><th>Évaluation reçue</th></tr>
+        </thead>
+        <tbody>
+          @for (r of affichees; track r.id) {
+            <tr>
+              <td><strong>{{ r.client.prenom }} {{ r.client.nom }}</strong></td>
+              <td>{{ r.dateDebut | date:'dd/MM/yyyy' }}</td>
+              <td>{{ r.dateDebut | date:'HH:mm' }} – {{ r.dateFin | date:'HH:mm' }}</td>
+              <td>{{ r.adresse }}</td>
+              <td class="montant">{{ r.montant }} DT</td>
+              <td><app-statut-reservation [reservation]="r" /></td>
+              <td>
+                @if (avis(r); as a) {
+                  <app-etoiles [note]="a.note" />
+                  @if (a.commentaire) { <br /><small class="aide">« {{ a.commentaire }} »</small> }
+                } @else if (avis(r) === null) {
+                  <span class="aide">En attente d'avis</span>
+                } @else {
+                  <span class="aide">—</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="aide">
+              @if (reservations.length === 0) { Aucune réservation pour le moment. } @else { Aucune réservation dans cette sélection. }
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -17,6 +17,15 @@ export interface DocumentPrestataire {
   dateDepot?: string;
 }
 
+export type Badge = 'AUCUN' | 'BRONZE' | 'ARGENT' | 'OR' | 'PLATINE';
+
+export interface CritereScore {
+  id: number;
+  libelle: string;
+  points: number;
+  pointsMax: number;
+}
+
 export interface Prestataire {
   id: number;
   nom: string;
@@ -38,6 +47,12 @@ export interface Prestataire {
   premiersSecours?: boolean;
   typesAnimaux?: string;
   possedeJardin?: boolean;
+  // Sprint 3 : score sur 20, badge, note moyenne des avis, pénalité, critères notés par l'admin
+  score?: number;
+  badge?: Badge;
+  noteMoyenne?: number;
+  penalite?: number;
+  criteres?: CritereScore[];
 }
 
 export function estApprouve(p: Prestataire): boolean {
